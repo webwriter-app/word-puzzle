@@ -98,6 +98,39 @@ describe("<webwriter-word-puzzle> data block", function () {
     await until(() => wordsOf(widget).includes("Lynx"), "the grid to show Lynx");
   });
 
+  it("reads a layout that does not start at row and column 0 and a word without a place before it", async function () {
+    const wordsClues = [
+      { word: "Dog", clueText: "Barks" },
+      { word: "Cat", clueText: "Says meow", x: 2, y: 3, across: true, clueNumber: 1 },
+    ];
+    const { widget } = await mount(`<webwriter-word-puzzle type="crossword"><script type="application/json" slot="data">${JSON.stringify({ wordsClues })}</script></webwriter-word-puzzle>`);
+    const { grid, clues } = parts(widget);
+    await until(() => grid.gridEl?.querySelector('[grid-row="2"][grid-col="5"][answer="true"]'), "the last letter of Cat");
+    for (const col of [3, 4, 5]) assert.equal(grid.grid[2][col].answer, "CAT"[col - 3]);
+    const listed = clues.shadowRoot.textContent;
+    assert.include(listed, "Says meow");
+    assert.notInclude(listed, "Barks", "a word that is not on the grid is listed");
+  });
+
+  it("generates a word that is listed twice once, places every word that can cross another and numbers them in reading order", async function () {
+    const { widget } = await mount(`<webwriter-word-puzzle type="crossword"></webwriter-word-puzzle>`);
+    edit(widget);
+    await until(() => hasDrawer(widget), "the drawer");
+    const rows = (parts(widget).input.shadowRoot.querySelector(".clueboxInput") as HTMLTableElement).tBodies[0].rows;
+    [["Cat", "Meows"], ["Dog", "Barks"], ["Bird", "Flies"], ["Dog", "Barks"]].forEach(([word, clue], i) => { type(rows[i].cells[0], word); type(rows[i].cells[2], clue); });
+    save(widget);
+    await until(() => block(widget) && JSON.parse(block(widget)!.textContent!).wordsClues.some((w: any) => w.x != null), "a generated layout");
+    const saved = JSON.parse(block(widget)!.textContent!).wordsClues as { word: string; x?: number | null; y?: number | null; clueNumber?: number | null }[];
+    assert.deepEqual(saved.map(w => w.word), ["Cat", "Dog", "Bird"]);
+    const placed = saved.filter(w => w.x != null && w.y != null);
+    assert.sameMembers(placed.map(w => w.word), ["Dog", "Bird"], "Dog and Bird share a letter and must both be placed");
+    assert.isNull(saved.find(w => w.word === "Cat")!.clueNumber ?? null, "a word that is not placed has a number");
+    const starts = [...new Map(placed.map(w => [`${w.x},${w.y}`, w])).values()].sort((a, b) => a.x! - b.x! || a.y! - b.y!);
+    assert.deepEqual(starts.map(w => w.clueNumber), starts.map((_, i) => i + 1));
+    await until(() => parts(widget).clues.shadowRoot.textContent.includes("Flies"), "the clues");
+    assert.notInclude(parts(widget).clues.shadowRoot.textContent, "Meows");
+  });
+
   it("focusing a cell keeps the grid and re-renders neither the widget nor the clue box", async function () {
     const widget = await open("Crossword-Animals");
     await until(() => wordsOf(widget).length === 11, "words");

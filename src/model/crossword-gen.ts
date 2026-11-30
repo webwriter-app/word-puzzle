@@ -30,31 +30,24 @@ export interface Cell {
     direction?: string | null;
 }
 
-/** Custom data type for words placed on the grid.
- * Includes word itself and coordinates.
+/** One entry of `wordsClues` in the widget's data block: a word, its clue and its place on the grid.
+ * The grid is indexed `grid[x][y]`, so `x` is the row and `y` the column.
  * ```typescript
- * {
- *     word: string;
- *     clue: string;
- *     x: number;
- *     y: number;
- *     direction: string;
- *     number: number;
- * }
+ * { word: "Cat", clueText: "Says meow", x: 0, y: 0, across: true, clueNumber: 1 }
  * ```
  * */
 export interface WordClue {
-    /** The word in question */
+    /** The answer. Only its letters take cells; spaces, hyphens, digits and punctuation are skipped. */
     word: string,
-    /** The text for the clue */
+    /** The clue shown in a crossword; null or missing for none. Find-the-words lists the word instead. */
     clueText?: string | null,
-    /** (0-indexed) starting x-coordinate of the word on the grid*/
+    /** 0-based row of the first letter; null or missing while the word is not placed. */
     x?: number | null,
-    /** (0-indexed) starting y-coordinate of the word on the grid*/
+    /** 0-based column of the first letter; null or missing while the word is not placed. */
     y?: number | null,
-    /** Whether the word is across or down */
+    /** True when the word runs to the right along its row, false when it runs down its column. */
     across?: boolean | null,
-    /** Number of the clue */
+    /** The number shown in the first cell and before the clue; words that start in the same cell share it. */
     clueNumber?: number | null
 }
 
@@ -69,6 +62,13 @@ export function defaultCell(): Cell {
         number: null,
         direction: null
     }
+}
+
+/** The words on the grid in the order of the clue lists: across before down, each by clue number. */
+export function clueOrder(wordsClues: WordClue[]): WordClue[] {
+    return wordsClues
+        .filter(entry => entry.x != null && entry.y != null)
+        .sort((a, b) => Number(!a.across) - Number(!b.across) || (a.clueNumber ?? Infinity) - (b.clueNumber ?? Infinity) || 0)
 }
 
 
@@ -101,6 +101,9 @@ export function generateCrossword(wordsClues: WordClue[], locale = "en"): Genera
 
     // TODO Figure out generation / backtracking recursively
 
+    // The generator tells words apart by their text, so a word that is listed twice is placed once.
+    wordsClues = wordsClues.filter((entry, index) => wordsClues.findIndex(other => other.word == entry.word) == index)
+
     // Calculate minimum dimensions of crossword
     const minDim = wordsClues.map(word => wordGraphemes(word.word, locale).length).reduce((max, len) => Math.max(max, len), 0)
 
@@ -116,6 +119,9 @@ export function generateCrossword(wordsClues: WordClue[], locale = "en"): Genera
 
     /** Number of iterations until the algorithm stops */
     let epoch = 3000 // @type{number}
+
+    /** The search also stops after this time, so that the page stays responsive. It always keeps searching until it has a grid. */
+    const deadline = performance.now() + 300
 
     let crosswordGenTimeout = 0
 
@@ -137,6 +143,12 @@ export function generateCrossword(wordsClues: WordClue[], locale = "en"): Genera
                 clueCount += 1
             }
         }
+    }
+
+    // The words take the numbers of their first cells, so that the numbers follow the reading order without gaps.
+    // A word that could not be placed has no number.
+    for(const word of bestWordsPlaced) {
+        word.clueNumber = word.x != null && word.y != null ? bestGrid[word.x][word.y].number ?? null : null
     }
 
     // The following changes the original order, but I don't think that's necessarily bad?
@@ -438,15 +450,15 @@ export function generateCrossword(wordsClues: WordClue[], locale = "en"): Genera
         let inputGrid = generateCrosswordFromList(wordsCluesGen, locale)
 
         if(bestGrid != null) {
-            // TODO Check if number of words and clues for inputGrid is larger than bestGrid's and if so, don't do this
-            // Return immediately if inputGrid is larger than the bestGrid
-            if(inputGrid.length > bestGrid.length) {
+            // Return immediately if inputGrid is larger than a best grid that holds every word. While words are
+            // missing from the best grid, a larger grid may still place more of them.
+            if(nrWordsPlaced(bestWordsPlaced) == wordsCluesGen.length && inputGrid.length > bestGrid.length) {
                 return 1
             }
         }
 
         crosswordGenTimeout += 1
-        if(crosswordGenTimeout == epoch) {
+        if(bestGrid != null && (crosswordGenTimeout >= epoch || performance.now() > deadline)) {
             throw new Error("Epoch reached")
         }
 
@@ -503,16 +515,14 @@ export function generateCrossword(wordsClues: WordClue[], locale = "en"): Genera
                 bestWordsPlaced = wordsCluesCopy
                 return 0
             }
-            else if(bestGrid.length > grid.length && grid.length != 0) {
-                if(nrWordsPlaced(bestWordsPlaced) <= nrWordsPlaced(wordsCluesCopy)) {
-                    bestGrid = grid
-                    bestWordsPlaced = wordsCluesCopy
-                    return 0
-                }
-                else {
-                    return 1
-                }
+            // More words placed first, then the smaller grid
+            const placedBest = nrWordsPlaced(bestWordsPlaced), placedNew = nrWordsPlaced(wordsCluesCopy)
+            if(grid.length != 0 && (placedNew > placedBest || (placedNew == placedBest && grid.length < bestGrid.length))) {
+                bestGrid = grid
+                bestWordsPlaced = wordsCluesCopy
+                return 0
             }
+            return 1
         }
 
         /**
@@ -592,41 +602,20 @@ export function generateCrosswordFromList(wordsClues: WordClue[], locale = "en")
         return grid
     }
 
-    let leftmost: number, rightmost: number, topmost: number, bottommost: number
+    // The last row and column that the placed words reach. Words without a place do not count.
+    let rightmost = -1, bottommost = -1
 
-    leftmost = wordsClues[0].y!
-    rightmost = wordsClues[0].y!
-    topmost = wordsClues[0].x!
-    bottommost = wordsClues[0].x!
-
-    // Shifting words and clues
     for(let wordClue of wordsClues) {
         if(wordClue.x != null && wordClue.y != null) {
-            leftmost = leftmost > wordClue.y ? wordClue.y : leftmost
-            topmost = topmost > wordClue.x ? wordClue.x : topmost
-
-            if(wordClue.across) {
-                const wordLength = wordGraphemes(wordClue.word, locale).length;
-                if(rightmost < wordClue.y + wordLength - 1) {
-                    rightmost = wordClue.y + wordLength - 1
-                }
-                if(bottommost < wordClue.x) {
-                    bottommost = wordClue.x
-                }
-            }
-            else {
-                if(rightmost < wordClue.y) {
-                    rightmost = wordClue.y
-                }
-                const wordLength = wordGraphemes(wordClue.word, locale).length;
-                if(bottommost < wordClue.x + wordLength - 1) {
-                    bottommost = wordClue.x + wordLength - 1
-                }
-            }
+            const wordLength = wordGraphemes(wordClue.word, locale).length;
+            rightmost = Math.max(rightmost, wordClue.y, wordClue.across ? wordClue.y + wordLength - 1 : wordClue.y)
+            bottommost = Math.max(bottommost, wordClue.x, wordClue.across ? wordClue.x : wordClue.x + wordLength - 1)
         }
     }
 
-    let dimension = Math.max(rightmost - leftmost + 2, bottommost - topmost + 2)
+    // The coordinates index the grid directly, so the grid starts at row and column 0 and keeps one empty row and
+    // column after the words. Without placed words, it is empty.
+    let dimension = rightmost < 0 && bottommost < 0 ? 0 : Math.max(rightmost, bottommost) + 2
     let grid: Cell[][] = []
 
     for(let i = 0; i < dimension; i++) {

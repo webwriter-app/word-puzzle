@@ -102,6 +102,46 @@ describe("<webwriter-word-puzzle> keyboard and pointer input", function () {
     await until(() => active(widget) === first, "Shift+Tab back to the first clue");
   });
 
+  it("lists the clues by number and moves along that list with Tab", async function () {
+    const widget = await open("Crossword-Animals");
+    await until(() => wordsOf(widget).length === 11, "words");
+    const { grid, clues } = parts(widget);
+    const numbers = (table: string) =>
+      [...clues.shadowRoot.querySelectorAll(`${table} td[clue]`)].map((cell: Element) => Number(cell.getAttribute("clue")));
+    await until(() => numbers(".clueboxAcross").length === 5, "the across clues");
+    assert.deepEqual(numbers(".clueboxAcross"), [1, 5, 7, 9, 11]);
+    assert.deepEqual(numbers(".clueboxDown"), [2, 3, 4, 6, 8, 10]);
+    // A letter of Goat (5 across) that no down word crosses; the next clue in the list is Eagle (7 across).
+    const goat = await until(() => cellAt(grid, 2, 4), "a cell of Goat");
+    goat.focus();
+    press(goat, "Tab");
+    assert.equal(active(widget), cellAt(grid, 3, 6), "Tab did not go to Eagle (7 across)");
+    press(active(widget)!, "Tab", { shiftKey: true });
+    assert.equal(active(widget), cellAt(grid, 2, 3), "Shift+Tab did not go back to Goat (5 across)");
+  });
+
+  it("marks a found word in the word list by its own number until the answers are cleared or the words change", async function () {
+    const wordsClues = [
+      { word: "Pomme", clueText: null, x: 0, y: 0, across: true, clueNumber: 1 },
+      { word: "Poire", clueText: null, x: 0, y: 0, across: false, clueNumber: 2 },
+    ];
+    const { widget } = await mount(`<webwriter-word-puzzle type="find-the-words"><script type="application/json" slot="data">${JSON.stringify({ wordsClues })}</script></webwriter-word-puzzle>`);
+    const { grid, clues } = parts(widget);
+    await until(() => grid.gridEl?.querySelector('.cell[data-x="4"][data-y="0"]'), "cells");
+    const marked = () => [...clues.shadowRoot.querySelectorAll("td[current]")].map((cell: Element) => cell.textContent!.trim());
+    const mark = (from: HTMLElement, to: HTMLElement) => { from.focus(); press(from, "Enter"); to.focus(); press(to, "Enter"); };
+    mark(cellAt(grid, 0, 0), cellAt(grid, 0, 4));
+    assert.deepEqual(marked(), ["Pomme"]);
+    (widget as any).clearAnswers();
+    assert.deepEqual(marked(), [], "Clear answers kept the mark");
+    mark(cellAt(grid, 0, 0), cellAt(grid, 4, 0));
+    assert.deepEqual(marked(), ["Poire"]);
+    widget.querySelector("script")!.textContent = JSON.stringify({ wordsClues: [wordsClues[1], wordsClues[0]] });
+    await until(() => parts(widget).grid._wordsClues[0].word === "Poire", "the new words");
+    await wait(100);
+    assert.deepEqual(marked(), [], "a mark stayed on a row of the new words");
+  });
+
   it("labels the cells and describes the keys", async function () {
     const widget = await open("Crossword-Animals");
     await until(() => wordsOf(widget).length === 11, "words");

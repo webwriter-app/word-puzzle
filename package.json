@@ -1,6 +1,6 @@
 {
   "name": "@webwriter/word-puzzle",
-  "version": "2.1.2",
+  "version": "2.2.0",
   "description": "Create crossword and word-search puzzles, then solve them.",
   "keywords": [
     "webwriter-widget",
@@ -210,7 +210,8 @@
     "./preview/fa": "./assets/preview-fa.mp4",
     "./preview/ur": "./assets/preview-ur.mp4",
     "./editing-config.json": "./editing-config.json",
-    "./custom-elements.json": "./custom-elements.json"
+    "./custom-elements.json": "./custom-elements.json",
+    "./schemas/*": "./schemas/*"
   },
   "editingConfig": {
     "./widgets/webwriter-word-puzzle": {

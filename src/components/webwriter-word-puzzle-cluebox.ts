@@ -5,10 +5,10 @@
  * @module crossword
  * @mergeModuleWith webwriter-word-puzzles
  */
-import { html, HTMLTemplateResult, LitElement } from 'lit';
+import { html, HTMLTemplateResult, LitElement, PropertyValues } from 'lit';
 import { property, query } from 'lit/decorators.js';
 import type { CwContext, WebwriterWordPuzzle } from '../widgets/webwriter-word-puzzle';
-import { WordClue } from '../model/crossword-gen';
+import { WordClue, clueOrder } from '../model/crossword-gen';
 import { cluebox_styles } from './word-puzzle.styles'
 
 import {widgetMsg} from "@webwriter/lit/localize";
@@ -67,10 +67,10 @@ export class WebwriterWordPuzzleCluebox extends LitElement {
      * @returns {boolean} always returns false to prevent re-rendering the whole cluebox component.
      */
     highlightContext(context: CwContext): void {
-        // Remove any existing "current" attributes from both tables if it is a crossword
-        if(this.parentComponent.type == "crossword") {
-            this.clueboxAcross?.querySelectorAll('td[current]').forEach(cell => cell.removeAttribute("current"));
-            this.clueboxDown?.querySelectorAll('td[current]').forEach(cell => cell.removeAttribute("current"));
+        // A crossword marks only the current clue. Find the words keeps the found words marked until the answers
+        // are cleared, which sends no context.
+        if(this.parentComponent.type == "crossword" || context.across == null || context.clue == null) {
+            this.clearHighlights();
         }
 
         if (context.across != null && context.clue != null) {
@@ -83,14 +83,21 @@ export class WebwriterWordPuzzleCluebox extends LitElement {
                         newCell.setAttribute("current", "");
                     }
                 }
-            // Highlight correctly found word for Find the words puzzles
+            // Highlight correctly found word for Find the words puzzles; a word listed twice is marked twice
             }else {
-                const newCell = this.wordsbox?.querySelector(`td[clue="${context.clue}"][${context.across ? "across" : "down"}]`);
-                if (newCell) {
-                    newCell.setAttribute("current", "");
-                }
+                this.wordsbox?.querySelectorAll(`td[clue="${context.clue}"][${context.across ? "across" : "down"}]`)
+                    .forEach(cell => cell.setAttribute("current", ""));
             }
         }
+    }
+
+    private clearHighlights() {
+        this.renderRoot?.querySelectorAll('td[current]').forEach(cell => cell.removeAttribute("current"));
+    }
+
+    protected updated(changed: PropertyValues<this>) {
+        // The marks belong to the rows of the previous words; the rows are reused for the new ones.
+        if(changed.has("_wordsClues")) this.clearHighlights();
     }
     
     
@@ -105,19 +112,22 @@ export class WebwriterWordPuzzleCluebox extends LitElement {
         const clueboxFindTheWords = []
 
         if(this._wordsClues != null) {
+            // Only the words on the grid are listed. Find the words keeps the authored order, which gives no hint of
+            // the direction; crossword clues are listed by number.
             for(let wordClue of this._wordsClues) {
+                if(wordClue.x == null || wordClue.y == null) continue
                 if(wordClue.across) {
-                    // For find the words
                     clueboxFindTheWords.push(html`<tr><td clue="${wordClue.clueNumber}" across>${wordClue.word}</td></tr>`)
-
-                    // For crossword
+                }
+                else {
+                    clueboxFindTheWords.push(html`<tr><td clue="${wordClue.clueNumber}" down>${wordClue.word}</td></tr>`)
+                }
+            }
+            for(let wordClue of clueOrder(this._wordsClues)) {
+                if(wordClue.across) {
                     clueboxTemplateCellsAcross.push(html`<tr><td clue="${wordClue.clueNumber}" across>${clueboxCellContents(wordClue)}</td></tr>`)
                 }
                 else {
-                    // For find the words
-                    clueboxFindTheWords.push(html`<tr><td clue="${wordClue.clueNumber}" down>${wordClue.word}</td></tr>`)
-
-                    // For crossword
                     clueboxTemplateCellsDown.push(html`<tr><td clue="${wordClue.clueNumber}" down>${clueboxCellContents(wordClue)}</td></tr>`)
                 }
             }
