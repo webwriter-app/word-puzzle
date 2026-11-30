@@ -1,6 +1,6 @@
 {
   "name": "@webwriter/word-puzzle",
-  "version": "2.1.2",
+  "version": "2.2.0",
   "description": "Create crossword and word-search puzzles, then solve them.",
   "keywords": [
     "webwriter-widget",

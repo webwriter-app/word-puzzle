@@ -1,6 +1,6 @@
 <!-- webwriter:metadata:start -->
-# Word Puzzle (`@webwriter/word-puzzle@2.1.2`)
-[License: MIT](LICENSE) · Version 2.1.2 · `npm install @webwriter/word-puzzle`
+# Word Puzzle (`@webwriter/word-puzzle@2.2.0`)
+[License: MIT](LICENSE) · Version 2.2.0 · `npm install @webwriter/word-puzzle`
 
 Create crossword and word-search puzzles, then solve them.
 <!-- webwriter:metadata:end -->
