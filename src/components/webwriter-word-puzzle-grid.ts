@@ -9,7 +9,7 @@ import { state } from 'lit/decorators.js';
 import { str } from '@lit/localize';
 import { widgetMsg } from '@webwriter/lit/localize';
 import type { WebwriterWordPuzzle, CwContext } from '../widgets/webwriter-word-puzzle';
-import { WordClue, Cell, defaultCell, generateCrossword, generateCrosswordFromList } from '../model/crossword-gen';
+import { WordClue, Cell, clueOrder, defaultCell, generateCrossword, generateCrosswordFromList } from '../model/crossword-gen';
 import { wordGraphemes, displayGrapheme, firstLetterGrapheme, getFillerGraphemes, sameGrapheme } from '../model/graphemes';
 import { newCellDOM } from './word-puzzle-cell';
 import { grid_styles } from './word-puzzle.styles'
@@ -109,7 +109,8 @@ export class WebwriterWordPuzzleGrid extends LitElement {
     /** The share of the puzzle that is solved: matching letters in a crossword, found words in find the words. */
     private measureProgress(): number {
         if(this.parentComponent.type === "find-the-words") {
-            const total = this._wordsClues.filter(word => word.x != null && word.y != null).length
+            // A word that is listed twice at the same place is found once.
+            const total = new Set(this._wordsClues.filter(word => word.x != null && word.y != null).map(word => this.ftwKey(word))).size
             return total ? Math.min(1, this.ftwFound.size / total) : 0
         }
         let total = 0, right = 0
@@ -121,6 +122,16 @@ export class WebwriterWordPuzzleGrid extends LitElement {
             if(letter && sameGrapheme(letter, expected, this.locale)) right++
         }
         return total ? right / total : 0
+    }
+
+    /** Find the words: a word by its place and direction, the way {@link ftwFound} keeps it. */
+    private ftwKey(word: WordClue) {
+        return `${word.x},${word.y},${word.across ? 1 : 0}`
+    }
+
+    /** The words on the grid in the order of the clue lists; Tab and the end of a word move along it. */
+    private get clueList(): WordClue[] {
+        return clueOrder(this._wordsClues ?? [])
     }
 
     private reportProgress() {
@@ -137,6 +148,8 @@ export class WebwriterWordPuzzleGrid extends LitElement {
             this.ftwFound.clear()
             this.gridEl.querySelectorAll("[correct]").forEach(cell => cell.removeAttribute("correct"))
             if(this.statusEl) this.statusEl.textContent = ""
+            // No context: the word list drops the marks of the found words.
+            this.setContext({across: null, clue: null})
         }
         else {
             for(const cell of this.gridEl.querySelectorAll<HTMLElement>('.cell[answer="true"]')) {
@@ -178,6 +191,7 @@ export class WebwriterWordPuzzleGrid extends LitElement {
 
         let nextWord: WordClue | null
         let nextCell: HTMLDivElement
+        const words = this.clueList
         let row = (Number(currentCell.getAttribute("grid-row")))
         let col = (Number(currentCell.getAttribute("grid-col")))
         let init_row = (Number(currentCell.getAttribute("grid-row")))
@@ -212,7 +226,7 @@ export class WebwriterWordPuzzleGrid extends LitElement {
             pass += (row == init_row) && (col == init_col) ? 1 : 0
             
             // Edge case for a one-word crossword
-            if(this._wordsClues.length > 1) {
+            if(words.length > 1) {
                 iNextW = this.getNextWordIndex(acrossContext, clueContext)
             }
 
@@ -226,7 +240,7 @@ export class WebwriterWordPuzzleGrid extends LitElement {
                 if(iNextW == -1) {
                     iNextW = 0
                 }
-                nextWord = this._wordsClues[iNextW]
+                nextWord = words[iNextW]
                 row = nextWord.x!
                 col = nextWord.y!
                 nextCell = this.getCellDOM(row, col)
@@ -374,22 +388,24 @@ export class WebwriterWordPuzzleGrid extends LitElement {
     */
    // May not need the arguments lol
     private getNextWordIndex(across: boolean | null, clue: number | null): number {
-        if(this._wordsClues.length == 1) {
+        const words = this.clueList
+        if(words.length == 1) {
             return 0
         }
-            let i = this._wordsClues.findIndex(wordClue => wordClue.clueNumber == clue && wordClue.across == across)
+            let i = words.findIndex(wordClue => wordClue.clueNumber == clue && wordClue.across == across)
             i += 1
-            if(i >= this._wordsClues.length) {
-                i = this._wordsClues.findIndex(wordClue => wordClue.across == !across)
+            if(i >= words.length) {
+                i = words.findIndex(wordClue => wordClue.across == !across)
             }
         return i
     }
 
-    /** The word before the current one, wrapping to the last word. */
+    /** The word before the current one in {@link clueList}, wrapping to the last word. */
     private getPreviousWordIndex(across: boolean | null, clue: number | null): number {
-        const count = this._wordsClues.length
+        const words = this.clueList
+        const count = words.length
         if(count <= 1) return 0
-        const i = this._wordsClues.findIndex(wordClue => wordClue.clueNumber == clue && wordClue.across == across)
+        const i = words.findIndex(wordClue => wordClue.clueNumber == clue && wordClue.across == across)
         return i <= 0 ? count - 1 : i - 1
     }
 
@@ -473,7 +489,7 @@ export class WebwriterWordPuzzleGrid extends LitElement {
                 const index = e.shiftKey
                     ? this.getPreviousWordIndex(this._cwContext.across, this._cwContext.clue)
                     : this.getNextWordIndex(this._cwContext.across, this._cwContext.clue)
-                const word = this._wordsClues[index]
+                const word = this.clueList[index]
                 if(word?.x == null || word.y == null) break;
                 e.preventDefault()
                 this.setContext(this._cwContext)
@@ -844,10 +860,11 @@ export class WebwriterWordPuzzleGrid extends LitElement {
                     const cellDOM = word.across ? this.getCellDOM(word.x!, word.y! + i, this.gridEl) : this.getCellDOM(word.x! + i, word.y!, this.gridEl)
                     cellDOM.setAttribute("correct", "")
                 }
-                this.ftwFound.add(`${word.x},${word.y},${word.across ? 1 : 0}`)
+                this.ftwFound.add(this.ftwKey(word))
                 this.reportProgress()
-                // Highlight the word in the words table
-                this.setContext({across: word.across ?? null, clue: this.getClueNumber(word.across ?? null, word.x!, word.y!)})
+                // Highlight the word in the words table by its own number: the number of its first cell can belong
+                // to another word that starts there or runs into it. No number, no context: that would clear the marks.
+                if(word.clueNumber != null) this.setContext({across: word.across ?? null, clue: word.clueNumber})
                 if(this.statusEl) this.statusEl.textContent = this.msg(str`Found: ${word.word}`)
             }
         }

@@ -210,7 +210,8 @@
     "./preview/fa": "./assets/preview-fa.mp4",
     "./preview/ur": "./assets/preview-ur.mp4",
     "./editing-config.json": "./editing-config.json",
-    "./custom-elements.json": "./custom-elements.json"
+    "./custom-elements.json": "./custom-elements.json",
+    "./schemas/*": "./schemas/*"
   },
   "editingConfig": {
     "./widgets/webwriter-word-puzzle": {

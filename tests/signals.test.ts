@@ -3,9 +3,12 @@ import "mocha/mocha.js";
 import { assert } from "chai";
 import { getMochaConfig } from "@webwriter/build/test";
 import "../src/widgets/webwriter-word-puzzle";
-import { cleanup, open, parts, until, wordsOf } from "./helpers";
+import { cleanup, mount, open, parts, until, wordsOf } from "./helpers";
 
 mocha.setup(getMochaConfig());
+
+const press = (target: Element, key: string) =>
+  target.dispatchEvent(new KeyboardEvent("keydown", { key, bubbles: true, composed: true, cancelable: true }));
 
 const pointer = (type: string, x: number, y: number) =>
   new PointerEvent(type, { pointerId: 3, pointerType: "touch", clientX: x, clientY: y, button: 0, bubbles: true, composed: true, cancelable: true });
@@ -47,6 +50,14 @@ describe("<webwriter-word-puzzle> signals", function () {
     assert.isFalse(solved.get());
   });
 
+  it("declares each published signal with the shape of its value", async function () {
+    const widget = await open("Crossword-Animals") as any;
+    const declared = widget.constructor.signals as Record<string, { shape: string }>;
+    assert.deepEqual(Object.keys(declared).sort(), Object.keys(widget.signals).sort());
+    assert.deepEqual(Object.fromEntries(Object.entries(declared).map(([name, { shape }]) => [name, shape])), { progress: "number", solved: "boolean" });
+    for (const [name, { shape }] of Object.entries(declared)) assert.typeOf(widget.signals[name].get(), shape, name);
+  });
+
   it("counts the words found in find-the-words", async function () {
     const widget = await open("Find-The-Words-Fruits") as any;
     await until(() => wordsOf(widget).length > 3, "words");
@@ -65,6 +76,23 @@ describe("<webwriter-word-puzzle> signals", function () {
     assert.approximately(widget.signals.progress.get(), 1 / total, 1e-9);
     widget.clearAnswers();
     await until(() => widget.signals.progress.get() === 0, "progress after clearing");
+  });
+
+  it("solves a find-the-words puzzle that lists a word twice once every word is found", async function () {
+    const wordsClues = [
+      { word: "Cat", clueText: null, x: 0, y: 0, across: true, clueNumber: 1 },
+      { word: "Cow", clueText: null, x: 0, y: 0, across: false, clueNumber: 1 },
+      { word: "Cow", clueText: null, x: 0, y: 0, across: false, clueNumber: 1 },
+    ];
+    const { widget } = await mount(`<webwriter-word-puzzle type="find-the-words"><script type="application/json" slot="data">${JSON.stringify({ wordsClues })}</script></webwriter-word-puzzle>`) as { widget: any };
+    const { grid } = parts(widget);
+    await until(() => grid.gridEl?.querySelector('.cell[data-x="2"][data-y="0"]'), "cells");
+    const mark = (from: HTMLElement, to: HTMLElement) => { from.focus(); press(from, "Enter"); to.focus(); press(to, "Enter"); };
+    mark(cellAt(grid, 0, 0), cellAt(grid, 0, 2));
+    await until(() => widget.signals.progress.get() > 0, "progress after Cat");
+    assert.approximately(widget.signals.progress.get(), 0.5, 1e-9);
+    mark(cellAt(grid, 0, 0), cellAt(grid, 2, 0));
+    await until(() => widget.signals.solved.get(), "solved");
   });
 
   it("a receiver reads the signal and reacts to changes", async function () {
