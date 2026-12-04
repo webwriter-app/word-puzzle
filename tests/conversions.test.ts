@@ -3,7 +3,7 @@ import "mocha/mocha.js";
 import { assert } from "chai";
 import { getMochaConfig } from "@webwriter/build/test";
 import "../src/widgets/webwriter-word-puzzle";
-import { parseDelimited, parsePuzzleJson, parseWordCsv, parseWordText, wordCsv } from "../src/model/word-list";
+import { needsLayout, parseDelimited, parsePuzzleJson, parseWordCsv, parseWordText, wordCsv } from "../src/model/word-list";
 import csvFixture from "./fixtures/words.csv";
 import textFixture from "./fixtures/words.txt";
 import jsonFixture from "./fixtures/puzzle.json";
@@ -110,6 +110,17 @@ describe("<webwriter-word-puzzle> conversions", function () {
       const data = { ...jsonFixture, type: "find-the-words" };
       (await widget.importJson(file(JSON.stringify(data), "p.json")))();
       assert.equal(widget.type, "find-the-words");
+    });
+
+    it("generates the layout of a JSON import whose letters clash", async function () {
+      const widget = await empty();
+      const clashing = { wordsClues: [
+        { word: "Cat", clueText: "Says meow", x: 0, y: 0, across: true, clueNumber: 1 },
+        { word: "Tiger", clueText: "Striped big cat", x: 0, y: 0, across: false, clueNumber: 1 },
+      ] };
+      (await widget.importJson(file(JSON.stringify(clashing), "p.json")))();
+      await until(() => block(widget) && !needsLayout(saved(widget) as any), "a layout without clashes in the block");
+      assert.sameMembers(saved(widget).filter(entry => entry.x != null).map(entry => entry.word), ["Cat", "Tiger"]);
     });
   });
 

@@ -2,25 +2,25 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://cdn.jsdelivr.net/npm/@webwriter/word-puzzle@2/schemas/puzzle.schema.json",
   "title": "Word puzzle",
-  "description": "The words of a <webwriter-word-puzzle> with their clues and their places on the grid, the same for both puzzle types (the widget's type attribute sets the type). The widget shows each word where x, y and across put it and places nothing itself when it loads. In both types, the grid is square and starts at row 0 and column 0; its side is the largest row or column index that a letter reaches, plus 2. Each cell holds one letter, so a cell that two words share must get the same letter from both. The data block holds only the words: find-the-words fills the other cells with random letters itself.",
+  "description": "The words of a <webwriter-word-puzzle> with their clues and, optionally, their places on the grid, the same for both puzzle types (the widget's type attribute sets the type). Words and clues are enough: when no word has x and y, the widget places the words itself when it loads, each crossing a word already placed at a shared letter, and numbers them; in edit mode it writes the places into this block. Words that come with x and y are shown where x, y and across put them; when two of them put different letters in one cell, the widget replaces the whole layout in the same way. In both types, the grid is square and starts at row 0 and column 0; its side is the largest row or column index that a letter reaches, plus 2. The data block holds only the words: find-the-words fills the other cells with random letters itself.",
   "type": "object",
   "properties": {
     "wordsClues": {
-      "description": "The words. A crossword lists the clues under Across and Down, each sorted by clueNumber; find-the-words lists the words in this order. Words without x and y are kept but are neither in the grid nor in the lists. Missing means no words.",
+      "description": "The words. A crossword lists the clues under Across and Down, each sorted by clueNumber; find-the-words lists the words in this order. A word the widget cannot place, such as one that shares no letter with the others, is kept without x and y but is neither in the grid nor in the lists; so is a word without x and y next to placed words, until an author runs Generate puzzle. Missing means no words.",
       "type": "array",
       "items": { "$ref": "#/$defs/word" },
       "examples": [
         [
-          { "word": "Cat", "clueText": "Says meow", "x": 0, "y": 0, "across": true, "clueNumber": 1 },
-          { "word": "Tiger", "clueText": "Striped big cat", "x": 0, "y": 2, "across": false, "clueNumber": 2 },
-          { "word": "Bee", "clueText": "Insect that makes honey", "x": 3, "y": 1, "across": true, "clueNumber": 3 }
+          { "word": "Cat", "clueText": "Says meow" },
+          { "word": "Tiger", "clueText": "Striped big cat" },
+          { "word": "Bee", "clueText": "Insect that makes honey" }
         ]
       ]
     }
   },
   "$defs": {
     "word": {
-      "description": "A word with its clue and its place.",
+      "description": "A word with its clue and, optionally, its place.",
       "type": "object",
       "required": ["word"],
       "properties": {
@@ -34,7 +34,7 @@
           "type": ["string", "null"]
         },
         "x": {
-          "description": "0-based row of the first letter (x counts down, not across). Give x and y together: without both, the word is not placed until an author runs Generate puzzle.",
+          "description": "Optional: 0-based row of the first letter (x counts down, not across). Leave out x, y, across and clueNumber in every word to let the widget place the words. Give x and y together: a word without both next to placed words is not placed until an author runs Generate puzzle.",
           "type": ["integer", "null"],
           "minimum": 0
         },
@@ -48,7 +48,7 @@
           "type": ["boolean", "null"]
         },
         "clueNumber": {
-          "description": "The number in the word's first cell and before its clue. Number the start cells from 1 in reading order (row by row, left to right); an across and a down word that start in the same cell share the number. Find-the-words shows no numbers but marks a found word in its list by this number and its direction, so number every placed word the same way, whether it crosses another word or not.",
+          "description": "The number in the word's first cell and before its clue; the widget numbers the words it places itself. Number the start cells from 1 in reading order (row by row, left to right); an across and a down word that start in the same cell share the number. Find-the-words shows no numbers but marks a found word in its list by this number and its direction, so number every placed word the same way, whether it crosses another word or not.",
           "type": ["integer", "null"],
           "minimum": 1
         }

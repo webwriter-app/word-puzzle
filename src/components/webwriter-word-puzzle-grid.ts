@@ -162,7 +162,8 @@ export class WebwriterWordPuzzleGrid extends LitElement {
         this.reportProgress()
     }
 
-    private get locale(): string {
+    /** The language that splits the words into letters: the widget's, else the document's. */
+    get locale(): string {
         const language = this.parentComponent.lang || document.documentElement.lang || "en";
         try {
             return Intl.getCanonicalLocales(language)[0] ?? "en";

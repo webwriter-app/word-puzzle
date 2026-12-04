@@ -3,7 +3,7 @@ import "mocha/mocha.js";
 import { assert } from "chai";
 import { getMochaConfig } from "@webwriter/build/test";
 import "../src/widgets/webwriter-word-puzzle";
-import { cleanup, edit, hasDrawer, mount, open, parts, snippet, until, wait, wordsOf } from "./helpers";
+import { cleanup, edit, hasDrawer, mount, open, parts, positionedAnimals, snippet, until, wait, wordsOf } from "./helpers";
 
 mocha.setup(getMochaConfig());
 
@@ -103,7 +103,7 @@ describe("<webwriter-word-puzzle> keyboard and pointer input", function () {
   });
 
   it("lists the clues by number and moves along that list with Tab", async function () {
-    const widget = await open("Crossword-Animals");
+    const { widget } = await mount(positionedAnimals.html);
     await until(() => wordsOf(widget).length === 11, "words");
     const { grid, clues } = parts(widget);
     const numbers = (table: string) =>
