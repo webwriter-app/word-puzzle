@@ -3,7 +3,8 @@ import "mocha/mocha.js";
 import { assert } from "chai";
 import { getMochaConfig } from "@webwriter/build/test";
 import "../src/widgets/webwriter-word-puzzle";
- import { block, cleanup, edit, hasDrawer, mount, open, parts, until, wait, wordsOf } from "./helpers";
+import { needsLayout } from "../src/model/word-list";
+ import { block, cleanup, crosswordWith, edit, hasDrawer, mount, open, parts, positionedAnimals, snippet, until, wait, wordsOf } from "./helpers";
 
 mocha.setup(getMochaConfig());
 
@@ -143,6 +144,143 @@ describe("<webwriter-word-puzzle> data block", function () {
     await wait(200);
     assert.strictEqual(grid.gridEl, before);
     assert.strictEqual(renders, 0);
+  });
+});
+
+describe("<webwriter-word-puzzle> words without places", function () {
+  this.timeout(15000);
+  afterEach(cleanup);
+
+  type Entry = { word: string; clueText?: string | null; x?: number | null; y?: number | null; across?: boolean | null; clueNumber?: number | null };
+  const animals: Entry[] = [
+    { word: "Cat", clueText: "Says meow" },
+    { word: "Tiger", clueText: "Striped big cat" },
+    { word: "Goat", clueText: "Farm animal with horns" },
+    { word: "Eagle", clueText: "Bird with sharp eyes" },
+  ];
+  const saved = (widget: HTMLElement) => JSON.parse(block(widget)!.textContent!) as { wordsClues: Entry[]; [key: string]: unknown };
+  const isPlaced = (entry: Entry) => entry.x != null && entry.y != null;
+
+  /**
+   * Checks a layout of words with ASCII letters: every placed word has a whole place, a direction and a number, a
+   * cell that two words share gets the same letter from both, the words connect through such crossings, and the grid
+   * shows them.
+   */
+  function assertValidLayout(entries: Entry[], grid?: any) {
+    const placed = entries.filter(isPlaced);
+    assert.isNotEmpty(placed, "no word is placed");
+    const cells = new Map<string, { letter: string; words: number }>();
+    for (const { word, x, y, across, clueNumber } of placed) {
+      assert.isTrue(Number.isInteger(x) && x! >= 0 && Number.isInteger(y) && y! >= 0, `${word} has no whole place`);
+      assert.isBoolean(across, `${word} has no direction`);
+      assert.isTrue(Number.isInteger(clueNumber) && clueNumber! >= 1, `${word} has no number`);
+      [...word.toUpperCase()].forEach((letter, i) => {
+        const key = across ? `${x},${y! + i}` : `${x! + i},${y}`;
+        const cell = cells.get(key);
+        if (cell) {
+          assert.equal(letter, cell.letter, `${word} clashes in cell ${key}`);
+          cell.words++;
+        }
+        else cells.set(key, { letter, words: 1 });
+      });
+    }
+    assert.isAtLeast([...cells.values()].filter(cell => cell.words > 1).length, placed.length - 1, "the words do not connect through crossings");
+    if (grid) for (const [key, { letter }] of cells) {
+      const [row, col] = key.split(",").map(Number);
+      assert.equal(grid.grid[row]?.[col]?.answer, letter, `the grid does not show ${letter} in cell ${key}`);
+    }
+  }
+
+  it("tells a list without places and clashing places from a layout to keep", function () {
+    assert.isTrue(needsLayout(animals), "words without places");
+    assert.isFalse(needsLayout([]), "no words");
+    assert.isFalse(needsLayout(positionedAnimals.data.wordsClues), "the former snippet layout");
+    const cat = { word: "Cat", x: 0, y: 0, across: true, clueNumber: 1 };
+    assert.isFalse(needsLayout([cat, { word: "Car", x: 0, y: 0, across: false, clueNumber: 1 }]), "a crossing at a shared letter");
+    assert.isFalse(needsLayout([{ word: "Dog" }, { ...cat, x: 2, y: 3 }]), "a word without a place next to a placed one");
+    assert.isTrue(needsLayout([cat, { word: "Tiger", x: 0, y: 0, across: false, clueNumber: 1 }]), "C and T in one cell");
+    assert.isTrue(needsLayout([{ ...cat, x: -1 }]), "a negative coordinate");
+    assert.isTrue(needsLayout([{ ...cat, y: 1.5 }]), "a coordinate between cells");
+    const greek = [{ word: "πρόβατο", x: 0, y: 5, across: false }, { word: "αρκούδα", x: 2, y: 2, across: true }];
+    assert.isFalse(needsLayout(greek, "el"), "Greek letters that the grid shows alike");
+    assert.isTrue(needsLayout([greek[0], { ...greek[1], y: 3 }], "el"), "Greek letters that differ");
+  });
+
+  it("lays out words and clues in read mode without writing the block", async function () {
+    const { widget } = await mount(crosswordWith({ wordsClues: animals }));
+    const text = block(widget)!.textContent;
+    const { grid, clues } = parts(widget);
+    await until(() => grid._wordsClues?.length === 4 && grid._wordsClues.every(isPlaced), "every word placed");
+    await until(() => grid.gridEl?.querySelector('.cell[answer="true"]'), "the cells of the words");
+    assertValidLayout(grid._wordsClues, grid);
+    assert.deepEqual(grid._wordsClues.map((entry: Entry) => [entry.word, entry.clueText]), animals.map(entry => [entry.word, entry.clueText]), "the words or their order changed");
+    for (const { clueText } of animals) await until(() => clues.shadowRoot.textContent.includes(clueText), `the clue "${clueText}"`);
+    await wait(200);
+    assert.equal(block(widget)!.textContent, text, "read mode wrote the layout into the block");
+  });
+
+  it("in edit mode writes the layout into the same block, keeping its other keys", async function () {
+    document.designMode = "on";
+    const { widget } = await mount(crosswordWith({ wordsClues: animals, other: { keep: true } }, ' contenteditable=""'));
+    const before = block(widget);
+    await until(() => saved(widget).wordsClues.some(isPlaced), "the layout in the block");
+    const data = saved(widget);
+    assert.strictEqual(block(widget), before, "the block was replaced");
+    assert.deepEqual(data.other, { keep: true }, "a key the widget does not know was lost");
+    assert.lengthOf(data.wordsClues.filter(isPlaced), 4, "a word was left without a place");
+    assertValidLayout(data.wordsClues, parts(widget).grid);
+    assert.isFalse(needsLayout(data.wordsClues), "the saved layout would be laid out again");
+    assert.deepEqual(parts(widget).grid._wordsClues, data.wordsClues, "readers would see another grid than the author");
+  });
+
+  it("writes the layout it shows once the widget enters edit mode", async function () {
+    const { widget } = await mount(snippet("Crossword-Animals"));
+    const { grid } = parts(widget);
+    await until(() => grid._wordsClues?.some(isPlaced), "a layout");
+    const shown = grid._wordsClues;
+    assertValidLayout(shown, grid);
+    assert.isFalse(saved(widget).wordsClues.some(isPlaced), "read mode wrote the layout");
+    edit(widget);
+    await until(() => saved(widget).wordsClues.some(isPlaced), "the layout in the block");
+    assert.deepEqual(saved(widget).wordsClues, shown, "the block holds another layout than the one shown");
+    assert.strictEqual(grid._wordsClues, shown, "the grid was laid out again");
+  });
+
+  it("shows the same layout again without a write when undo brings back the words without places", async function () {
+    document.designMode = "on";
+    const { widget } = await mount(crosswordWith({ wordsClues: animals }, ' contenteditable=""'));
+    await until(() => saved(widget).wordsClues.some(isPlaced), "the layout in the block");
+    const layout = saved(widget).wordsClues;
+    const original = JSON.stringify({ wordsClues: animals });
+    block(widget)!.textContent = original;
+    await wait(300);
+    assert.equal(block(widget)!.textContent, original, "the layout was written again, so undo could not get past it");
+    assert.deepEqual(parts(widget).grid._wordsClues, layout, "the grid changed");
+  });
+
+  it("keeps given places as they are, in edit mode too", async function () {
+    document.designMode = "on";
+    const { widget } = await mount(crosswordWith(positionedAnimals.data, ' contenteditable=""'));
+    const text = block(widget)!.textContent;
+    const { grid } = parts(widget);
+    await until(() => grid.gridEl?.querySelector('[grid-row="0"][grid-col="3"][answer="true"]'), "the first letter of Tiger");
+    assert.deepEqual(grid._wordsClues, positionedAnimals.data.wordsClues);
+    for (const col of [1, 2, 3]) assert.equal(grid.grid[0][col].answer, "CAT"[col - 1], "Cat is not where its place puts it");
+    await wait(200);
+    assert.equal(block(widget)!.textContent, text, "the block was rewritten");
+  });
+
+  it("lays out places whose letters clash again", async function () {
+    document.designMode = "on";
+    const clashing = [
+      { word: "Cat", clueText: "Says meow", x: 0, y: 0, across: true, clueNumber: 1 },
+      { word: "Tiger", clueText: "Striped big cat", x: 0, y: 0, across: false, clueNumber: 1 },
+    ];
+    const { widget } = await mount(crosswordWith({ wordsClues: clashing }, ' contenteditable=""'));
+    await until(() => !needsLayout(saved(widget).wordsClues), "a layout without clashes in the block");
+    const data = saved(widget).wordsClues;
+    assert.lengthOf(data.filter(isPlaced), 2, "Cat and Tiger share a T and must both be placed");
+    assertValidLayout(data, parts(widget).grid);
   });
 });
 

@@ -8,10 +8,10 @@ import { html, PropertyValues } from 'lit';
 import { customElement, property, state } from 'lit/decorators.js';
 
 import { WebwriterWordPuzzleGrid } from '../components/webwriter-word-puzzle-grid';
-import { WordClue, defaultCell } from '../model/crossword-gen';
+import { WordClue, defaultCell, generateCrossword } from '../model/crossword-gen';
 import { WebwriterWordPuzzleCluebox } from '../components/webwriter-word-puzzle-cluebox';
 import { WebwriterWordPuzzleClueboxInput } from '../components/webwriter-word-puzzle-cluebox-input';
-import { WordListError, parsePuzzleJson, parseWordCsv, parseWordRows, parseWordText, puzzleJson, wordCsv, wordText, type ParsedPuzzle } from '../model/word-list';
+import { WordListError, layoutWords, needsLayout, parsePuzzleJson, parseWordCsv, parseWordRows, parseWordText, puzzleJson, wordCsv, wordText, type ParsedPuzzle } from '../model/word-list';
 
 import { crossword_styles } from '../components/word-puzzle.styles'
 import pencil_square from '@tabler/icons/outline/pencil.svg';
@@ -61,12 +61,13 @@ export interface CwContext {
 /**
  * A crossword or a find-the-words puzzle (a word search). Use a crossword to practise vocabulary or definitions with
  * clues, and find-the-words for words that readers should spot (see `type`). The content is the data block: the words,
- * their clues and the place of each word on the grid. The widget does not lay out words when it loads, so give every
- * word its place (see Laying out the words). Authors edit the words in a drawer (Edit words) and can let Generate
- * puzzle place them; readers do not see these controls.
+ * their clues and, optionally, the place of each word on the grid. Words and clues are enough: when no word has a
+ * place, the widget lays the words out itself and, in edit mode, saves the places in the data block (see Laying out
+ * the words). Authors edit the words in a drawer (Edit words) and can let Generate puzzle place them again; readers do
+ * not see these controls.
  *
  * @summary Crossword and find-the-words puzzles with a word and clue editor.
- * @data {schemas/puzzle.schema.json} - The words, their clues and their places on the grid.
+ * @data {schemas/puzzle.schema.json} - The words, their clues and, optionally, their places on the grid.
  * @part puzzle - The frame around the grid and the clues.
  * @part grid - The element that holds the grid.
  * @part cell - One cell of the grid.
@@ -142,8 +143,14 @@ export class WebwriterWordPuzzle extends LitElementWw {
     readonly #data = jsonData<{ wordsClues: WordClue[] }>(this, {
         defaults: { wordsClues: [] },
         validate: ({ wordsClues }) => Array.isArray(wordsClues),
-        changed: ({ wordsClues }) => this.setWordsCluesChildren(wordsClues),
+        changed: ({ wordsClues }) => this.adoptWordsClues(wordsClues),
     });
+
+    /**
+     * The layout the widget made for a block whose words have no places or clashing ones: the words and clues it was
+     * made from, as text, the placed words, and whether they were written to the block.
+     */
+    #layout: { words: string; wordsClues: WordClue[]; saved: boolean } | null = null;
 
     readonly #progress = signal(0);
 
@@ -216,6 +223,8 @@ export class WebwriterWordPuzzle extends LitElementWw {
     }
 
     protected updated(changedProperties: PropertyValues): void {
+        // A widget that loaded in read mode saves its layout once it is in edit mode.
+        this.#saveLayout();
         if (!changedProperties.has("type")) return;
         this.gridW.requestUpdate();
         this.clueW.requestUpdate();
@@ -248,17 +257,55 @@ export class WebwriterWordPuzzle extends LitElementWw {
     }
 
     /**
-     * Takes a parsed word list as the content of the puzzle. Words that come with a layout keep it; for all others
-     * the puzzle is generated.
+     * Takes a parsed word list as the content of the puzzle. Words that come with a layout keep it, unless its letters
+     * clash; for all others the puzzle is generated.
      */
     protected applyPuzzle({ type, wordsClues, placed }: ParsedPuzzle) {
         if (type) this.type = type;
-        if (placed) {
+        if (placed && !needsLayout(wordsClues, this.gridW.locale)) {
             this.setWordsCluesChildren(wordsClues, true);
             this.gridW.newCrosswordGridDOM(document);
         }
-        else this.setWordsCluesChildren(this.gridW.generateCrossword(wordsClues), true);
+        else this.setWordsCluesChildren(this.gridW.generateCrossword(this.#unplaced(wordsClues)), true);
         this.clueW.requestUpdate();
+    }
+
+    /** The words and clues of the entries that a layout can place, without their places. */
+    #unplaced(wordsClues: WordClue[]): WordClue[] {
+        return layoutWords(wordsClues, this.gridW.locale).map(({ word, clueText }) => ({ word, clueText }));
+    }
+
+    /**
+     * Shows the words of a block that comes from outside: on load, after an edit by the AI or another author, and
+     * after undo. Words that come with valid places keep them. When no word has a place, or two words put different
+     * letters in one cell, the widget lays the words out with Generate puzzle's generator and, in edit mode, writes
+     * the places into the block, so that the document keeps the layout and every reader sees the same grid.
+     */
+    protected adoptWordsClues(wordsClues: WordClue[]) {
+        if (!needsLayout(wordsClues, this.gridW.locale)) {
+            this.setWordsCluesChildren(wordsClues);
+            return;
+        }
+        const unplaced = this.#unplaced(wordsClues);
+        const words = JSON.stringify(unplaced.map(({ word, clueText }) => [word, clueText ?? null]));
+        // Undo can bring back the block the layout was made from; it then shows that layout again without a write,
+        // so that the next undo step is not blocked by a new layout.
+        if (this.#layout?.words !== words) {
+            this.#layout = { words, wordsClues: generateCrossword(unplaced, this.gridW.locale).wordsAndClues, saved: false };
+        }
+        this.setWordsCluesChildren(this.#layout.wordsClues);
+        this.#saveLayout();
+    }
+
+    /**
+     * Writes the layout the widget made into the block, once, in edit mode, while the widget still shows it. A block
+     * the widget could not read in the meantime is left alone.
+     */
+    #saveLayout() {
+        const layout = this.#layout;
+        if (!layout || layout.saved || !this.#permissions.editing || this.#data.invalid || this._wordsClues !== layout.wordsClues) return;
+        layout.saved = true;
+        this.setWordsCluesChildren(layout.wordsClues, true);
     }
 
     /** Parses a file when the import runs and returns the function that applies it. */
@@ -283,7 +330,7 @@ export class WebwriterWordPuzzle extends LitElementWw {
     importCsv(file: File) { return this.#prepare(file, parseWordCsv); }
     /** Reads a `.txt` file (one word per line, a tab starts the clue) and generates the puzzle from it. */
     importText(file: File) { return this.#prepare(file, parseWordText); }
-    /** Reads a `.json` file in the shape of the data block, optionally with `type`; placed words keep their layout. */
+    /** Reads a `.json` file in the shape of the data block, optionally with `type`; placed words keep their layout unless its letters clash. */
     importJson(file: File) { return this.#prepare(file, parsePuzzleJson); }
 
     /** The words that are placed or not, the way the data block keeps them. */

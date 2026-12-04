@@ -1,5 +1,5 @@
 import { generateCrosswordFromList, type WordClue } from "./crossword-gen";
-import { wordGraphemes } from "./graphemes";
+import { displayGrapheme, sameGrapheme, wordGraphemes } from "./graphemes";
 
 /** Why a word list could not be read. The widget turns the code into a localized message. */
 export class WordListError extends Error {
@@ -134,6 +134,35 @@ export function wordText(wordsClues: WordClue[]): string {
 
 /** A grid coordinate or clue number. The bound keeps a hostile file from asking for an enormous grid. */
 const isIndex = (value: unknown): value is number => Number.isInteger(value) && (value as number) >= 0 && (value as number) <= 99;
+
+/** The words that a layout can place: entries whose word has a letter. */
+export const layoutWords = (wordsClues: WordClue[], locale = "en") =>
+    wordsClues.filter(entry => typeof entry?.word === "string" && wordGraphemes(entry.word, locale).length > 0);
+
+/**
+ * Whether the widget lays out the words itself instead of showing their places: no word has a place (`x` and `y`),
+ * or the places do not make one grid, because a coordinate is not a grid index or two words need different letters
+ * in the same cell (as the grid shows them, so in Greek "ά" and "α" agree). Words without a place next to valid
+ * places do not count; they wait for Generate puzzle.
+ */
+export function needsLayout(wordsClues: WordClue[], locale = "en"): boolean {
+    const words = layoutWords(wordsClues, locale);
+    const placed = words.filter(entry => entry.x != null && entry.y != null);
+    if (!placed.length) return words.length > 0;
+    const cells = new Map<string, string>();
+    for (const { word, x, y, across } of placed) {
+        if (!isIndex(x) || !isIndex(y)) return true;
+        const letters = wordGraphemes(word, locale);
+        for (let i = 0; i < letters.length; i++) {
+            const cell = across ? `${x},${y + i}` : `${x + i},${y}`;
+            const shown = displayGrapheme(letters[i], locale);
+            const other = cells.get(cell);
+            if (other !== undefined && !sameGrapheme(other, shown, locale)) return true;
+            cells.set(cell, shown);
+        }
+    }
+    return false;
+}
 
 /**
  * The widget's own data: the puzzle type and the words with their clues and, when the puzzle was generated,

@@ -1,5 +1,6 @@
 import crossword from "../snippets/Crossword-Animals.html";
 import findTheWords from "../snippets/Find-The-Words-Fruits.html";
+import animals from "./fixtures/animals.json";
 import type { WebwriterWordPuzzle } from "../src/widgets/webwriter-word-puzzle";
 
 const snippets = { "Crossword-Animals": crossword, "Find-The-Words-Fruits": findTheWords };
@@ -19,6 +20,13 @@ export async function until<T>(fn: () => T | Promise<T>, message = "condition no
 
 export const snippet = (name: keyof typeof snippets) =>
   new DOMParser().parseFromString(snippets[name], "text/html").querySelector("webwriter-word-puzzle")!.outerHTML;
+
+/** A crossword's markup with this data block. */
+export const crosswordWith = (data: object, attributes = "") =>
+  `<webwriter-word-puzzle type="crossword"${attributes}><script type="application/json" slot="data">${JSON.stringify(data)}</script></webwriter-word-puzzle>`;
+
+/** The animal crossword with the places it had in the snippet before the snippet left them to the widget. */
+export const positionedAnimals = { data: animals as { wordsClues: any[] }, html: crosswordWith(animals) };
 
 export async function mount(html: string): Promise<{ widget: WebwriterWordPuzzle; host: HTMLElement }> {
   const host = document.createElement("div");
