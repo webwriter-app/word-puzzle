@@ -9,15 +9,17 @@
     /* eslint-disable @typescript-eslint/no-explicit-any */
 
     export const templates = {
+'no-puzzle-clue': `此单词没有提示`,
+'no-puzzle-words': `没有单词`,
       's00735d668cff3a0f': `拼图类型`,
 's008c5a6f1b7a2726': `文件不是一个文字谜题。`,
-'s032c13736048bf35': `向下`,
+'s032c13736048bf35': `纵向`,
 's0f350bc4e538e3ea': `字数`,
 's11d431ec3d1ca364': `编辑字词`,
 's24a1e8050d72f287': `填字游戏`,
 's255c598befd01e5a': `生成谜题`,
 's289958fb66c0ec21': `线索`,
-'s29df917c1b19b804': `横跨`,
+'s29df917c1b19b804': `横向`,
 's2ef6214897d50bc5': str`${0}, 行 ${1}, 列 ${2}`,
 's32c49edb048874a7': `使用方向键在字母间移动。按 Enter 或空格键标记单词的首字母；移动后再标记末字母。按 Escape 取消。`,
 's4b77b5180fde5e24': `检查答案`,

@@ -9,15 +9,17 @@
     /* eslint-disable @typescript-eslint/no-explicit-any */
 
     export const templates = {
+'no-puzzle-clue': `Pre toto slovo nie je uvedená pomôcka`,
+'no-puzzle-words': `Žiadne slová`,
       's00735d668cff3a0f': `Typ hádanky`,
 's008c5a6f1b7a2726': `Súbor nepopisuje slovnú hádanku.`,
-'s032c13736048bf35': `Dole`,
+'s032c13736048bf35': `Zvisle`,
 's0f350bc4e538e3ea': `Slová`,
 's11d431ec3d1ca364': `Upraviť slová`,
 's24a1e8050d72f287': `Krížovka`,
 's255c598befd01e5a': `Generovať puzzle`,
 's289958fb66c0ec21': `Nápovedy`,
-'s29df917c1b19b804': `Na stránke`,
+'s29df917c1b19b804': `Vodorovne`,
 's2ef6214897d50bc5': str`${0}, riadok ${1}, stĺpec ${2}`,
 's32c49edb048874a7': `Medzi písmenami sa pohybujte šípkami. Enter alebo medzerník označí prvé písmeno slova a po presunutí jeho posledné písmeno. Escape zruší akciu.`,
 's4b77b5180fde5e24': `Kontrola odpovedí`,

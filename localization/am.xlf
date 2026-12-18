@@ -22,7 +22,7 @@
 <target>አግድም</target></trans-unit>
 <trans-unit id="s032c13736048bf35">
   <source>Down</source>
-<target>ወደ ታች</target></trans-unit>
+<target>ቁልቁል</target></trans-unit>
 <trans-unit id="s00735d668cff3a0f">
   <source>Puzzle Type</source>
 <target>የእንቆቅልሽ ዓይነት</target></trans-unit>
@@ -84,6 +84,14 @@
 <trans-unit id="sf0b51a82d3e78f19">
   <source>The layout of the puzzle in the file is not valid.</source><target>በፋይሉ ያለው የእንቆቅልሹ አቀማመጥ ልክ አይደለም።</target>
 </trans-unit>
-</body>
+<trans-unit id="no-puzzle-words">
+        <source>No words</source>
+        <target>ምንም ቃላት የሉም</target>
+      </trans-unit>
+    <trans-unit id="no-puzzle-clue">
+        <source>No clue provided for this word</source>
+        <target>ለዚህ ቃል ፍንጭ አልተሰጠም</target>
+      </trans-unit>
+    </body>
 </file>
 </xliff>

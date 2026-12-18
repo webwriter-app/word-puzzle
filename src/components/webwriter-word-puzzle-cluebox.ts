@@ -14,7 +14,7 @@ import { cluebox_styles } from './word-puzzle.styles'
 import {widgetMsg} from "@webwriter/lit/localize";
 
 // Shoelace
-import "@shoelace-style/shoelace/dist/themes/light.css";
+import "@webwriter/lit/shoelace.css";
 
 
 /**
@@ -111,6 +111,8 @@ export class WebwriterWordPuzzleCluebox extends LitElement {
 
         const clueboxFindTheWords = []
 
+        const noClue = this.msg("No clue provided for this word", {id: "no-puzzle-clue"})
+        const noWords = this.msg("No words", {id: "no-puzzle-words"})
         if(this._wordsClues != null) {
             // Only the words on the grid are listed. Find the words keeps the authored order, which gives no hint of
             // the direction; crossword clues are listed by number.
@@ -134,10 +136,10 @@ export class WebwriterWordPuzzleCluebox extends LitElement {
         }
 
         if(clueboxTemplateCellsAcross.length == 0) {
-            clueboxTemplateCellsAcross.push(html`<tr><td style="text-align: center">No words</td></tr>`)
+            clueboxTemplateCellsAcross.push(html`<tr><td style="text-align: center">${noWords}</td></tr>`)
         }
         if(clueboxTemplateCellsDown.length == 0) {
-            clueboxTemplateCellsDown.push(html`<tr><td style="text-align: center">No words</td></tr>`)
+            clueboxTemplateCellsDown.push(html`<tr><td style="text-align: center">${noWords}</td></tr>`)
         }
 
 
@@ -151,7 +153,7 @@ export class WebwriterWordPuzzleCluebox extends LitElement {
                 return html`
                         <b>${wordClue.clueNumber != null ? 
                         "[" + wordClue.clueNumber + "]" : ""}</b> 
-                        ${wordClue.clueText != null ? wordClue.clueText : html`<i style="color:gray;">No clue provided for this word</i>`}
+                        ${wordClue.clueText || html`<i>${noClue}</i>`}
                     ` 
             }
             else {
@@ -162,13 +164,13 @@ export class WebwriterWordPuzzleCluebox extends LitElement {
         return html`
             <div class="tables-wrapper">
                 ${this.parentComponent.type == "find-the-words" ? html`
-                <table class="cluebox wordsbox">
+                <table class="cluebox wordsbox" aria-label=${this.msg("Words")}>
                     <colgroup>
                         <col>
                     </colgroup>
                     <thead>
                         <tr>
-                            <th>${this.msg("Words")}</th>
+                            <th scope="col">${this.msg("Words")}</th>
                         </tr>
                     </thead>
                     <tbody>
@@ -177,26 +179,26 @@ export class WebwriterWordPuzzleCluebox extends LitElement {
                 </table>`
                 :
                 html`
-                <table class="cluebox clueboxAcross">
+                <table class="cluebox clueboxAcross" aria-label=${this.msg("Across")}>
                     <colgroup>
                         <col>
                     </colgroup>
                     <thead>
                         <tr>
-                            <th>${this.msg("Across")}</th>
+                            <th scope="col">${this.msg("Across")}</th>
                         </tr>
                     </thead>
                     <tbody>
                         ${clueboxTemplateCellsAcross}
                     </tbody>
                 </table>
-                <table class="cluebox clueboxDown">
+                <table class="cluebox clueboxDown" aria-label=${this.msg("Down")}>
                     <colgroup>
                         <col>
                     </colgroup>
                     <thead>
                         <tr>
-                            <th>${this.msg("Down")}</th>
+                            <th scope="col">${this.msg("Down")}</th>
                         </tr>
                     </thead>
                     <tbody>

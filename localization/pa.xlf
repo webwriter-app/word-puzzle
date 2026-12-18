@@ -22,7 +22,7 @@
 <target>ਆੜੇ</target></trans-unit>
 <trans-unit id="s032c13736048bf35">
   <source>Down</source>
-<target>ਹੇਠਾਂ</target></trans-unit>
+<target>ਉੱਪਰੋਂ ਹੇਠਾਂ</target></trans-unit>
 <trans-unit id="s00735d668cff3a0f">
   <source>Puzzle Type</source>
 <target>ਬੁਝਾਰਤ ਦੀ ਕਿਸਮ</target></trans-unit>
@@ -84,6 +84,14 @@
 <trans-unit id="sf0b51a82d3e78f19">
   <source>The layout of the puzzle in the file is not valid.</source><target>ਫਾਈਲ ਵਿੱਚ ਪਹੇਲੀ ਦਾ ਲੇਆਉਟ ਅਵੈਧ ਹੈ.</target>
 </trans-unit>
-</body>
+<trans-unit id="no-puzzle-words">
+        <source>No words</source>
+        <target>ਕੋਈ ਸ਼ਬਦ ਨਹੀਂ</target>
+      </trans-unit>
+    <trans-unit id="no-puzzle-clue">
+        <source>No clue provided for this word</source>
+        <target>ਇਸ ਸ਼ਬਦ ਲਈ ਕੋਈ ਸੰਕੇਤ ਨਹੀਂ ਦਿੱਤਾ ਗਿਆ</target>
+      </trans-unit>
+    </body>
 </file>
 </xliff>

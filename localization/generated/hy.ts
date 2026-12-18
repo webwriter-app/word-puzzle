@@ -9,6 +9,8 @@
     /* eslint-disable @typescript-eslint/no-explicit-any */
 
     export const templates = {
+'no-puzzle-clue': `Այս բառի համար հուշում չկա`,
+'no-puzzle-words': `Բառեր չկան`,
       's00735d668cff3a0f': `Գլուխկոտրուկի տեսակը`,
 's008c5a6f1b7a2726': `Ֆայլը բառային գլուխկոտրուկ չի նկարագրում։`,
 's032c13736048bf35': `Ուղղահայաց`,

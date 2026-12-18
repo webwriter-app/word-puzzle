@@ -9,15 +9,17 @@
     /* eslint-disable @typescript-eslint/no-explicit-any */
 
     export const templates = {
+'no-puzzle-clue': `Ehhez a szóhoz nincs meghatározás`,
+'no-puzzle-words': `Nincsenek szavak`,
       's00735d668cff3a0f': `Puzzle típus`,
 's008c5a6f1b7a2726': `A fájl nem ír le szórejtvényt.`,
-'s032c13736048bf35': `Lefelé`,
+'s032c13736048bf35': `Függőleges`,
 's0f350bc4e538e3ea': `Szavak`,
 's11d431ec3d1ca364': `Szavak szerkesztése`,
 's24a1e8050d72f287': `Keresztrejtvény`,
 's255c598befd01e5a': `Rejtvény generálása`,
 's289958fb66c0ec21': `Nyomok`,
-'s29df917c1b19b804': `Across`,
+'s29df917c1b19b804': `Vízszintes`,
 's2ef6214897d50bc5': str`${0}, sor ${1}, oszlop ${2}`,
 's32c49edb048874a7': `A nyílbillentyűkkel mozoghat a betűk között. Az Enter vagy a szóköz megjelöli egy szó első betűjét, majd továbblépés után az utolsót. Az Escape megszakítja.`,
 's4b77b5180fde5e24': `Ellenőrizze a válaszokat`,

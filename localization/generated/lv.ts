@@ -9,15 +9,17 @@
     /* eslint-disable @typescript-eslint/no-explicit-any */
 
     export const templates = {
+'no-puzzle-clue': `Šim vārdam nav norādes`,
+'no-puzzle-words': `Nav vārdu`,
       's00735d668cff3a0f': `Mīklas veids`,
 's008c5a6f1b7a2726': `Fails neapraksta vārdu mīklu.`,
-'s032c13736048bf35': `Lejup`,
+'s032c13736048bf35': `Vertikāli`,
 's0f350bc4e538e3ea': `Vārdi`,
 's11d431ec3d1ca364': `Rediģēt vārdus`,
 's24a1e8050d72f287': `Krustvārdu mīkla`,
 's255c598befd01e5a': `Izveidot mīklu`,
 's289958fb66c0ec21': `Pavedieni`,
-'s29df917c1b19b804': `Virs`,
+'s29df917c1b19b804': `Horizontāli`,
 's2ef6214897d50bc5': str`${0}, rinda ${1}, kolonna ${2}`,
 's32c49edb048874a7': `Pārvietojieties starp burtiem ar bulttaustiņiem. Enter vai atstarpes taustiņš atzīmē vārda pirmo burtu un pēc pārvietošanās — pēdējo. Escape atceļ.`,
 's4b77b5180fde5e24': `Pārbaudiet atbildes`,

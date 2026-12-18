@@ -88,14 +88,66 @@ describe("<webwriter-word-puzzle> data block", function () {
     await until(() => { try { return JSON.parse(block(widget)!.textContent!).wordsClues.some((w: any) => w.word === "Fox"); } catch { return false; } }, "the block to be repaired");
   });
 
+  for (const kind of ["crossword", "find-the-words"]) {
+    it(`keeps words, controls and clues aligned when adding and deleting ${kind} rows`, async function () {
+      const { widget } = await mount(crosswordWith({ wordsClues: [] }).replace('type="crossword"', `type="${kind}"`));
+      edit(widget);
+      await until(() => hasDrawer(widget), "the drawer");
+      const { input } = parts(widget);
+      const table = input.clueboxInput as HTMLTableElement;
+      const rows = () => table.tBodies[0].rows;
+      const columns = kind === "crossword" ? 3 : 2;
+      assert.lengthOf(table.querySelectorAll('thead th[scope="col"]'), columns);
+      const remove = async (index: number) => {
+        rows()[index].querySelector<HTMLElement>(".minus-button")!.click();
+        await input.updateComplete;
+      };
+      type(rows()[0].cells[0], "Fox");
+      if (columns === 3) type(rows()[0].cells[2], "Red");
+      type(rows()[1].cells[0], "Cat");
+      await remove(0);
+      assert.lengthOf(rows(), 5);
+      assert.lengthOf(rows()[0].cells, columns);
+      assert.equal(rows()[0].cells[0].textContent, "");
+      if (columns === 3) assert.equal(rows()[0].cells[2].textContent, "");
+      assert.isNotNull(rows()[0].querySelector(".minus-button"));
+      table.querySelector<HTMLElement>(".plus-button")!.click();
+      await input.updateComplete;
+      assert.lengthOf(rows(), 6);
+      type(rows()[5].cells[0], "Dog");
+      if (columns === 3) type(rows()[5].cells[2], "Barks");
+      await remove(1);
+      assert.lengthOf(rows(), 5);
+      assert.equal(rows()[4].cells[0].textContent, "Dog");
+      assert.isFalse(block(widget)?.textContent?.includes("Dog") ?? false);
+      save(widget);
+      await until(() => block(widget)?.textContent?.includes("Dog"), "saved word");
+      const [entry] = JSON.parse(block(widget)!.textContent!).wordsClues;
+      assert.equal(entry.word, "Dog");
+      assert.equal(entry.clueText ?? null, columns === 3 ? "Barks" : null);
+    });
+  }
+
   it("Ctrl+Enter in the drawer still generates the puzzle", async function () {
     const widget = await open("Crossword-Animals");
     edit(widget);
     await until(() => hasDrawer(widget), "the drawer");
     const cell = firstRow(widget).cells[0];
     type(cell, "Lynx");
-    cell.dispatchEvent(new KeyboardEvent("keydown", { key: "Enter", ctrlKey: true, bubbles: true, composed: true, cancelable: true }));
-    await until(() => block(widget)!.textContent!.includes("Lynx"), "the block to carry Lynx");
+    const writes: string[] = [];
+    const source = block(widget)!;
+    const watch = new MutationObserver(records => records.forEach(() => writes.push(source.textContent!)));
+    watch.observe(source, { childList: true, characterData: true, subtree: true });
+    try {
+      const shortcut = new KeyboardEvent("keydown", { key: "Enter", ctrlKey: true, bubbles: true, composed: true, cancelable: true });
+      cell.dispatchEvent(shortcut);
+      assert.isTrue(shortcut.defaultPrevented);
+      await until(() => source.textContent!.includes("Lynx"), "the block to carry Lynx");
+      await wait(50);
+      assert.lengthOf(writes, 1, "only the final layout was saved");
+    } finally {
+      watch.disconnect();
+    }
     await until(() => wordsOf(widget).includes("Lynx"), "the grid to show Lynx");
   });
 

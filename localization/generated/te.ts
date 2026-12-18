@@ -9,6 +9,8 @@
     /* eslint-disable @typescript-eslint/no-explicit-any */
 
     export const templates = {
+'no-puzzle-clue': `ఈ పదానికి ఎలాంటి సూచన ఇవ్వలేదు`,
+'no-puzzle-words': `పదాలు లేవు`,
       's00735d668cff3a0f': `పజిల్ రకం`,
 's008c5a6f1b7a2726': `ఫైల్ పదాల పజిల్‌ను వివరించదు.`,
 's032c13736048bf35': `నిలువుగా`,

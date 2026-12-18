@@ -84,6 +84,14 @@
 <trans-unit id="sf0b51a82d3e78f19">
   <source>The layout of the puzzle in the file is not valid.</source><target>फाइलमधील कोड्याची मांडणी अवैध आहे.</target>
 </trans-unit>
-</body>
+<trans-unit id="no-puzzle-words">
+        <source>No words</source>
+        <target>शब्द नाहीत</target>
+      </trans-unit>
+    <trans-unit id="no-puzzle-clue">
+        <source>No clue provided for this word</source>
+        <target>या शब्दासाठी कोणताही संकेत दिलेला नाही</target>
+      </trans-unit>
+    </body>
 </file>
 </xliff>

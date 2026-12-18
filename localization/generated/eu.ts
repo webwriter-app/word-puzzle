@@ -9,6 +9,8 @@
     /* eslint-disable @typescript-eslint/no-explicit-any */
 
     export const templates = {
+'no-puzzle-clue': `Ez dago hitz honetarako pistarik`,
+'no-puzzle-words': `Ez dago hitzik`,
       's00735d668cff3a0f': `Joko mota`,
 's008c5a6f1b7a2726': `Fitxategiak ez du hitz-puzzle bat deskribatzen.`,
 's032c13736048bf35': `Bertikalean`,

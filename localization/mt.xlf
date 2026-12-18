@@ -84,6 +84,14 @@
 <trans-unit id="sf0b51a82d3e78f19">
   <source>The layout of the puzzle in the file is not valid.</source><target>It-tqassim tal-logħba fil-fajl mhuwiex validu.</target>
 </trans-unit>
-</body>
+<trans-unit id="no-puzzle-words">
+        <source>No words</source>
+        <target>M'hemmx kliem</target>
+      </trans-unit>
+    <trans-unit id="no-puzzle-clue">
+        <source>No clue provided for this word</source>
+        <target>Ma ngħatat l-ebda ħjiel għal din il-kelma</target>
+      </trans-unit>
+    </body>
 </file>
 </xliff>

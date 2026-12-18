@@ -274,6 +274,30 @@ describe("<webwriter-word-puzzle> layout and theme", function () {
     assert.isAtLeast(input.shadowRoot.querySelectorAll("sl-icon[label]").length, 2);
   });
 
+  it("moves through the drawer in document editing mode and returns to Edit words", async function () {
+    const widget = await open("Crossword-Animals");
+    edit(widget);
+    await until(() => hasDrawer(widget), "the drawer");
+    const { input, root } = parts(widget);
+    input.showDrawer();
+    const focused = () => input.shadowRoot.activeElement;
+    const word = input.shadowRoot.querySelector("td.word");
+    await until(() => focused() === word, "first word focused");
+    assert.isTrue(press(word, "Tab").defaultPrevented);
+    assert.isTrue(focused().matches(".minus-button"));
+    press(focused(), "Tab");
+    assert.isTrue(focused().matches("td.clue"));
+    press(focused(), "Tab", { shiftKey: true });
+    assert.isTrue(focused().matches(".minus-button"));
+    press(focused(), "Tab", { shiftKey: true });
+    press(focused(), "Tab", { shiftKey: true });
+    assert.isTrue(focused().matches(".plus-button"));
+    press(focused(), "Tab", { shiftKey: true });
+    await until(() => !input.drawer.open && root.activeElement?.id === "edit-words", "back at Edit words", 3000);
+    await wait(60);
+    assert.equal(root.activeElement?.id, "edit-words");
+  });
+
   it("exposes its parts", async function () {
     const widget = await open("Crossword-Animals");
     const root = widget.shadowRoot!;

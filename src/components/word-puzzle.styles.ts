@@ -54,6 +54,7 @@ export const crossword_styles = css`
     }
     sl-button[variant="success"]::part(base) {
         background-color: #97BD64;
+        color: #17290f;
     }
     .button-content {
         font-weight: bold;
@@ -157,11 +158,16 @@ export const cluebox_styles = css`
         margin-bottom: 10px;
         /*flex-basis: content; */
     }
-    .clue-column {
-        width: 70%; /* Temporary width and height*/
-    }
     .button-column {
-        width: 0%; /* Temporary width and height*/
+        width: 34px;
+    }
+    .drawer-label {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        clip-path: inset(50%);
+        overflow: hidden;
+        white-space: nowrap;
     }
     sl-drawer::part(title){
         font-size: 20px;
@@ -192,12 +198,9 @@ export const cluebox_styles = css`
     }
     sl-drawer sl-button[variant="success"]::part(base) {
         background-color: #97BD64;
+        color: #17290f;
         font-weight: bold;
         min-width: 200px;
-    }
-    .minus-button {
-        display: flex;
-        font-size: 10px;
     }
     table.clueboxInput > thead {
         font-family: var(--ww-font-family, var(--sl-font-sans));
@@ -242,61 +245,41 @@ export const cluebox_styles = css`
         justify-content: left;
         min-height: 20px;
     }
-    table.clueboxInput th.button-header-cell {
-        width: 0px;
-        border: 0px;
-        padding: 0px;
-        justify-content: left;
-        float: right;
-        margin-right: +0.95em;
+    table.clueboxInput th {
+        overflow-wrap: anywhere;
     }
-    th.button-header-cell sl-button::part(base) {
-        transform: scale(0.80)
-    }
-    table.clueboxInput div.plus-button-div {
-        display:table-cell;
-        position: relative;
-        top: +0.5em;
-        padding-bottom: 10%
-    }
-    table.clueboxInput sl-button {
-        height: auto;
+    table.clueboxInput th.button-header-cell,
+    table.clueboxInput > tbody > tr > td.button-cell {
+        padding: 0;
+        border: 0;
         text-align: center;
-        justify-content: center;
-        align-content: center;
         vertical-align: middle;
+    }
+    table.clueboxInput sl-button::part(base) {
+        min-width: 24px;
+        min-height: 24px;
     }
     table.clueboxInput sl-icon {
-        size: 100px;
         font-size: 16px;
-        text-align: center;
-        padding: 0px;
-        justify-content: center;
-        color: var(--sl-color-gray-400);
-        align-content: center;
         vertical-align: middle;
     }
-    table.clueboxInput td.button-cell {
-        width: 0px;
-        height: 100%;
-        border: 0px;
-        padding: 0px;
-        justify-content: left;
-        float: right;
-        margin-right: +0.80em;
+    @media (pointer: coarse) {
+        .button-column {
+            width: 44px;
+        }
+        table.clueboxInput sl-button::part(base) {
+            min-width: 44px;
+            min-height: 44px;
+        }
+        table.clueboxInput > tbody > tr > td {
+            height: 44px;
+            box-sizing: border-box;
+        }
     }
     .cell-word-not-placed {
         background-color: var(--sl-color-danger-300);
     }
-    
-    div.button-cell-div {
-        display: table-cell;
-        vertical-align: middle;
-        padding-bottom: 10%
-    }
-    td.button-cell sl-button::part(base) {
-        transform: scale(0.80)
-    }
+
     table.cluebox {
         min-width: min(300px, calc(100cqi - 2rem));
         height: fit-content;
@@ -355,6 +338,7 @@ export const cluebox_styles = css`
     }
     table.cluebox td[current] {
         background-color: var(--accent-soft, #E7F1CD);
+        background-color: var(--accent-soft, light-dark(#E7F1CD, #314119));
         font-weight: bold;
     }
     @media print {
@@ -444,12 +428,15 @@ export const grid_styles = css`
         }
         div.cell[correct] {
             background-color: #E7F1CC;
+            background-color: light-dark(#E7F1CC, #314119);
         }
         div.cell[incorrect] {
             background-color: #ffcccc;
+            background-color: light-dark(#ffcccc, #652730);
         }
         div.cell:focus {
             background-color: var(--accent-soft, lightblue);
+            background-color: var(--accent-soft, light-dark(lightblue, #19475b));
         }
         div.cell:focus-visible {
             outline: 2px solid var(--ww-theme-accent-1, var(--sl-color-primary-600));
@@ -457,6 +444,7 @@ export const grid_styles = css`
         }
         div.cell[anchor] {
             background-color: var(--accent-soft, lightblue);
+            background-color: var(--accent-soft, light-dark(lightblue, #19475b));
             box-shadow: inset 0 0 0 2px var(--ww-theme-accent-1, var(--sl-color-primary-600));
         }
         .visually-hidden {

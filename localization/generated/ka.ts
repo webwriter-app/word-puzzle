@@ -9,6 +9,8 @@
     /* eslint-disable @typescript-eslint/no-explicit-any */
 
     export const templates = {
+'no-puzzle-clue': `ამ სიტყვისთვის მინიშნება არ არის`,
+'no-puzzle-words': `სიტყვები არ არის`,
       's00735d668cff3a0f': `თავსატეხის ტიპი`,
 's008c5a6f1b7a2726': `ფაილი სიტყვების თავსატეხს არ აღწერს.`,
 's032c13736048bf35': `ვერტიკალურად`,

@@ -9,15 +9,17 @@
     /* eslint-disable @typescript-eslint/no-explicit-any */
 
     export const templates = {
+'no-puzzle-clue': `Geen aanwijzing voor dit woord`,
+'no-puzzle-words': `Geen woorden`,
       's00735d668cff3a0f': `Type puzzel`,
 's008c5a6f1b7a2726': `Het bestand beschrijft geen woordpuzzel.`,
-'s032c13736048bf35': `Omlaag`,
+'s032c13736048bf35': `Verticaal`,
 's0f350bc4e538e3ea': `Woorden`,
 's11d431ec3d1ca364': `Bewerk woorden`,
 's24a1e8050d72f287': `Kruiswoordraadsel`,
 's255c598befd01e5a': `Puzzel genereren`,
 's289958fb66c0ec21': `Aanwijzingen`,
-'s29df917c1b19b804': `Over`,
+'s29df917c1b19b804': `Horizontaal`,
 's2ef6214897d50bc5': str`${0}, rij ${1}, kolom ${2}`,
 's32c49edb048874a7': `Gebruik de pijltjestoetsen om tussen letters te bewegen. Enter of spatie markeert de eerste letter van een woord en na het verplaatsen de laatste. Escape annuleert.`,
 's4b77b5180fde5e24': `Antwoorden controleren`,

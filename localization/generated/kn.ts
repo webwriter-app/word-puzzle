@@ -9,6 +9,8 @@
     /* eslint-disable @typescript-eslint/no-explicit-any */
 
     export const templates = {
+'no-puzzle-clue': `ಈ ಪದಕ್ಕೆ ಯಾವುದೇ ಸುಳಿವು ನೀಡಿಲ್ಲ`,
+'no-puzzle-words': `ಪದಗಳಿಲ್ಲ`,
       's00735d668cff3a0f': `ಒಗಟಿನ ವಿಧ`,
 's008c5a6f1b7a2726': `ಫೈಲ್ ಪದಬಂಧವನ್ನು ವಿವರಿಸುವುದಿಲ್ಲ.`,
 's032c13736048bf35': `ಲಂಬವಾಗಿ`,

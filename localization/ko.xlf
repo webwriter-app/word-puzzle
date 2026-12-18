@@ -4,11 +4,11 @@
     <body>
       <trans-unit id="s29df917c1b19b804">
         <source>Across</source>
-        <target>Across</target>
+        <target>가로</target>
       </trans-unit>
       <trans-unit id="s032c13736048bf35">
         <source>Down</source>
-        <target>Down</target>
+        <target>세로</target>
       </trans-unit>
       <trans-unit id="s11d431ec3d1ca364">
         <source>Edit words</source>
@@ -97,6 +97,14 @@
 <trans-unit id="sf0b51a82d3e78f19">
   <source>The layout of the puzzle in the file is not valid.</source><target>파일의 퍼즐 레이아웃이 올바르지 않습니다.</target>
 </trans-unit>
-</body>
+<trans-unit id="no-puzzle-words">
+        <source>No words</source>
+        <target>단어 없음</target>
+      </trans-unit>
+    <trans-unit id="no-puzzle-clue">
+        <source>No clue provided for this word</source>
+        <target>이 단어에 대한 힌트가 없습니다</target>
+      </trans-unit>
+    </body>
   </file>
 </xliff>

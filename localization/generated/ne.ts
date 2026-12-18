@@ -9,6 +9,8 @@
     /* eslint-disable @typescript-eslint/no-explicit-any */
 
     export const templates = {
+'no-puzzle-clue': `यो शब्दका लागि कुनै सङ्केत दिइएको छैन`,
+'no-puzzle-words': `कुनै शब्द छैन`,
       's00735d668cff3a0f': `पहेलीको प्रकार`,
 's008c5a6f1b7a2726': `फाइलले शब्द पहेली वर्णन गर्दैन।`,
 's032c13736048bf35': `ठाडो`,

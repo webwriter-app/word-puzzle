@@ -9,15 +9,17 @@
     /* eslint-disable @typescript-eslint/no-explicit-any */
 
     export const templates = {
+'no-puzzle-clue': `Pro toto slovo chybí nápověda`,
+'no-puzzle-words': `Žádná slova`,
       's00735d668cff3a0f': `Typ hádanky`,
 's008c5a6f1b7a2726': `Soubor nepopisuje slovní hádanku.`,
-'s032c13736048bf35': `Dole`,
+'s032c13736048bf35': `Svisle`,
 's0f350bc4e538e3ea': `Slova`,
 's11d431ec3d1ca364': `Upravit slova`,
 's24a1e8050d72f287': `Křížovka`,
 's255c598befd01e5a': `Generování hádanky`,
 's289958fb66c0ec21': `Nápovědy`,
-'s29df917c1b19b804': `Přes`,
+'s29df917c1b19b804': `Vodorovně`,
 's2ef6214897d50bc5': str`${0}, řádek ${1}, sloupec ${2}`,
 's32c49edb048874a7': `Mezi písmeny se pohybujte šipkami. Enter nebo mezerník označí první písmeno slova a po přesunutí jeho poslední písmeno. Escape akci zruší.`,
 's4b77b5180fde5e24': `Kontrola odpovědí`,

@@ -55,7 +55,7 @@ describe("<webwriter-word-puzzle> conversions", function () {
   describe("files", function () {
     it("imports CSV and generates the puzzle; nothing changes before the apply function runs", async function () {
       const widget = await empty();
-      const apply = await widget.importCsv(file(csvFixture, "words.csv", "text/csv"));
+      const apply = await widget.importCsv([file(csvFixture, "words.csv", "text/csv")]);
       assert.deepEqual(wordsOf(widget), []);
       apply();
       await until(() => wordsOf(widget).length === 3, "three words");
@@ -69,7 +69,7 @@ describe("<webwriter-word-puzzle> conversions", function () {
       await until(() => wordsOf(widget).length === 11, "words");
       for (const [method, text] of [["importCsv", ",\n"], ["importText", "\n\n"], ["importJson", "[]"], ["importJson", "nope"]] as const) {
         let error: Error | undefined;
-        try { await (widget as any)[method](file(text, "x")); } catch (caught) { error = caught as Error; }
+        try { await (widget as any)[method]([file(text, "x")]); } catch (caught) { error = caught as Error; }
         assert.match(error?.message ?? "", /file/i, `${method} accepted ${text}`);
       }
       assert.equal(wordsOf(widget).length, 11);
@@ -77,7 +77,7 @@ describe("<webwriter-word-puzzle> conversions", function () {
 
     it("round trips the widget's own JSON with its layout and type", async function () {
       const widget = await empty();
-      (await widget.importJson(file(JSON.stringify(jsonFixture), "puzzle.json", "application/json")))();
+      (await widget.importJson([file(JSON.stringify(jsonFixture), "puzzle.json", "application/json")]))();
       await until(() => wordsOf(widget).length === 2, "two words");
       const exported = widget.exportJson() as File;
       assert.equal(exported.type, "application/json");
@@ -85,13 +85,13 @@ describe("<webwriter-word-puzzle> conversions", function () {
       const data = JSON.parse(await exported.text());
       assert.deepEqual(data, jsonFixture);
       const other = await empty();
-      (await other.importJson(exported))();
+      (await other.importJson([exported]))();
       assert.deepEqual(parts(other).grid._wordsClues, parts(widget).grid._wordsClues);
     });
 
     it("round trips CSV and text through the exports", async function () {
       const widget = await empty();
-      (await widget.importCsv(file(csvFixture, "words.csv")))();
+      (await widget.importCsv([file(csvFixture, "words.csv")]))();
       await until(() => wordsOf(widget).length === 3, "words");
       const csv = widget.exportCsv() as File;
       assert.equal(csv.type, "text/csv");
@@ -108,7 +108,7 @@ describe("<webwriter-word-puzzle> conversions", function () {
     it("imports JSON into a find-the-words puzzle and switches the type", async function () {
       const widget = await empty();
       const data = { ...jsonFixture, type: "find-the-words" };
-      (await widget.importJson(file(JSON.stringify(data), "p.json")))();
+      (await widget.importJson([file(JSON.stringify(data), "p.json")]))();
       assert.equal(widget.type, "find-the-words");
     });
 
@@ -118,7 +118,7 @@ describe("<webwriter-word-puzzle> conversions", function () {
         { word: "Cat", clueText: "Says meow", x: 0, y: 0, across: true, clueNumber: 1 },
         { word: "Tiger", clueText: "Striped big cat", x: 0, y: 0, across: false, clueNumber: 1 },
       ] };
-      (await widget.importJson(file(JSON.stringify(clashing), "p.json")))();
+      (await widget.importJson([file(JSON.stringify(clashing), "p.json")]))();
       await until(() => block(widget) && !needsLayout(saved(widget) as any), "a layout without clashes in the block");
       assert.sameMembers(saved(widget).filter(entry => entry.x != null).map(entry => entry.word), ["Cat", "Tiger"]);
     });
@@ -142,7 +142,7 @@ describe("<webwriter-word-puzzle> conversions", function () {
     it("exports the words as a dl and back", async function () {
       const widget = await empty();
       assert.isNull(widget.toDl());
-      (await widget.importText(file(textFixture, "w.txt")))();
+      (await widget.importText([file(textFixture, "w.txt")]))();
       await until(() => wordsOf(widget).length === 3, "words");
       const list = widget.toDl() as HTMLElement;
       assert.equal(list.localName, "dl");

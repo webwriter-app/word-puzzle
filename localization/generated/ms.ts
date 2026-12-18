@@ -9,6 +9,8 @@
     /* eslint-disable @typescript-eslint/no-explicit-any */
 
     export const templates = {
+'no-puzzle-clue': `Tiada petunjuk untuk perkataan ini`,
+'no-puzzle-words': `Tiada perkataan`,
       's00735d668cff3a0f': `Jenis teka-teki`,
 's008c5a6f1b7a2726': `Fail ini tidak menerangkan teka-teki perkataan.`,
 's032c13736048bf35': `Menegak`,

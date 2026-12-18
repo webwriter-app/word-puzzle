@@ -9,6 +9,8 @@
     /* eslint-disable @typescript-eslint/no-explicit-any */
 
     export const templates = {
+'no-puzzle-clue': `Bu söz üçün ipucu verilməyib`,
+'no-puzzle-words': `Söz yoxdur`,
       's00735d668cff3a0f': `Tapmaca növü`,
 's008c5a6f1b7a2726': `Fayl söz tapmacasını təsvir etmir.`,
 's032c13736048bf35': `Şaquli`,

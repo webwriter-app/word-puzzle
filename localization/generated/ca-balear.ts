@@ -9,15 +9,17 @@
     /* eslint-disable @typescript-eslint/no-explicit-any */
 
     export const templates = {
+'no-puzzle-clue': `No hi ha cap pista per a aquesta paraula`,
+'no-puzzle-words': `No hi ha paraules`,
       's00735d668cff3a0f': `Tipus de joc`,
 's008c5a6f1b7a2726': `El fitxer no descriu un trencaclosques de paraules.`,
-'s032c13736048bf35': `Vertical`,
+'s032c13736048bf35': `Verticals`,
 's0f350bc4e538e3ea': `Paraules`,
 's11d431ec3d1ca364': `Edita les paraules`,
 's24a1e8050d72f287': `Mots encreuats`,
 's255c598befd01e5a': `Genera el joc`,
 's289958fb66c0ec21': `Pistes`,
-'s29df917c1b19b804': `Horitzontal`,
+'s29df917c1b19b804': `Horitzontals`,
 's2ef6214897d50bc5': str`${0}, fila ${1}, columna ${2}`,
 's32c49edb048874a7': `Les tecles de fletxa es mouen entre lletres. Retorn o espai marca la primera lletra d’una paraula i, després de moure’t, l’última. Esc cancela.`,
 's4b77b5180fde5e24': `Comprova les respostes`,

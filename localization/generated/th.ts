@@ -9,6 +9,8 @@
     /* eslint-disable @typescript-eslint/no-explicit-any */
 
     export const templates = {
+'no-puzzle-clue': `ไม่มีคำใบ้สำหรับคำนี้`,
+'no-puzzle-words': `ไม่มีคำ`,
       's00735d668cff3a0f': `ประเภทปริศนา`,
 's008c5a6f1b7a2726': `ไฟล์ไม่ได้อธิบายปริศนาคำศัพท์`,
 's032c13736048bf35': `แนวตั้ง`,

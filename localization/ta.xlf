@@ -22,7 +22,7 @@
 <target>குறுக்காக</target></trans-unit>
 <trans-unit id="s032c13736048bf35">
   <source>Down</source>
-<target>கீழ்நோக்கி</target></trans-unit>
+<target>மேலிருந்து கீழாக</target></trans-unit>
 <trans-unit id="s00735d668cff3a0f">
   <source>Puzzle Type</source>
 <target>புதிர் வகை</target></trans-unit>
@@ -84,6 +84,14 @@
 <trans-unit id="sf0b51a82d3e78f19">
   <source>The layout of the puzzle in the file is not valid.</source><target>கோப்பிலுள்ள புதிர் அமைப்பு தவறானது.</target>
 </trans-unit>
-</body>
+<trans-unit id="no-puzzle-words">
+        <source>No words</source>
+        <target>சொற்கள் இல்லை</target>
+      </trans-unit>
+    <trans-unit id="no-puzzle-clue">
+        <source>No clue provided for this word</source>
+        <target>இந்தச் சொல்லுக்கான குறிப்பு கொடுக்கப்படவில்லை</target>
+      </trans-unit>
+    </body>
 </file>
 </xliff>

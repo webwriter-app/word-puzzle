@@ -84,6 +84,14 @@
 <trans-unit id="sf0b51a82d3e78f19">
   <source>The layout of the puzzle in the file is not valid.</source><target>De Layout vum Rätsel am Fichier ass ongülteg.</target>
 </trans-unit>
-</body>
+<trans-unit id="no-puzzle-words">
+        <source>No words</source>
+        <target>Keng Wierder</target>
+      </trans-unit>
+    <trans-unit id="no-puzzle-clue">
+        <source>No clue provided for this word</source>
+        <target>Keen Hiweis fir dëst Wuert</target>
+      </trans-unit>
+    </body>
 </file>
 </xliff>

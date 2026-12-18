@@ -9,6 +9,8 @@
     /* eslint-disable @typescript-eslint/no-explicit-any */
 
     export const templates = {
+'no-puzzle-clue': `Барои ин калима ишора дода нашудааст`,
+'no-puzzle-words': `Калимаҳо нестанд`,
       's00735d668cff3a0f': `Навъи муаммо`,
 's008c5a6f1b7a2726': `Файл муаммои калимаро тавсиф намекунад.`,
 's032c13736048bf35': `Амудӣ`,

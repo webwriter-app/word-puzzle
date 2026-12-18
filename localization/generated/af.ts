@@ -9,15 +9,17 @@
     /* eslint-disable @typescript-eslint/no-explicit-any */
 
     export const templates = {
+'no-puzzle-clue': `Geen leidraad vir hierdie woord nie`,
+'no-puzzle-words': `Geen woorde`,
       's00735d668cff3a0f': `Raaiseltipe`,
 's008c5a6f1b7a2726': `Die lêer beskryf nie ’n woordraaisel nie.`,
-'s032c13736048bf35': `Af`,
+'s032c13736048bf35': `Vertikaal`,
 's0f350bc4e538e3ea': `Woorde`,
 's11d431ec3d1ca364': `Wysig woorde`,
 's24a1e8050d72f287': `Blokkiesraaisel`,
 's255c598befd01e5a': `Genereer raaisel`,
 's289958fb66c0ec21': `Leidrade`,
-'s29df917c1b19b804': `Dwars`,
+'s29df917c1b19b804': `Horisontaal`,
 's2ef6214897d50bc5': str`${0}, ry ${1}, kolom ${2}`,
 's32c49edb048874a7': `Gebruik die pyltjies om tussen letters te beweeg. Enter of Spasie merk die eerste letter van ’n woord en, ná beweging, die laaste een. Escape kanselleer.`,
 's4b77b5180fde5e24': `Kontroleer antwoorde`,

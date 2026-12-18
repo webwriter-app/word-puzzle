@@ -9,9 +9,11 @@
     /* eslint-disable @typescript-eslint/no-explicit-any */
 
     export const templates = {
+'no-puzzle-clue': `এই শব্দের জন্য কোনো সূত্র দেওয়া হয়নি`,
+'no-puzzle-words': `কোনো শব্দ নেই`,
       's00735d668cff3a0f': `ধাঁধার ধরন`,
 's008c5a6f1b7a2726': `ফাইলটি শব্দের ধাঁধা বর্ণনা করে না।`,
-'s032c13736048bf35': `নিচের দিকে`,
+'s032c13736048bf35': `উপর থেকে নিচে`,
 's0f350bc4e538e3ea': `শব্দ`,
 's11d431ec3d1ca364': `শব্দ সম্পাদনা করুন`,
 's24a1e8050d72f287': `ক্রসওয়ার্ড`,

@@ -8,7 +8,7 @@
       </trans-unit>
       <trans-unit id="s032c13736048bf35">
         <source>Down</source>
-        <target>下降</target>
+        <target>縱向</target>
       </trans-unit>
       <trans-unit id="s11d431ec3d1ca364">
         <source>Edit words</source>
@@ -105,6 +105,14 @@
   <source>The layout of the puzzle in the file is not valid.</source>
   <target>檔案中的謎題版面配置無效。</target>
 </trans-unit>
-</body>
+<trans-unit id="no-puzzle-words">
+        <source>No words</source>
+        <target>沒有單字</target>
+      </trans-unit>
+    <trans-unit id="no-puzzle-clue">
+        <source>No clue provided for this word</source>
+        <target>這個單字沒有提示</target>
+      </trans-unit>
+    </body>
   </file>
 </xliff>

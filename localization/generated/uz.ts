@@ -9,6 +9,8 @@
     /* eslint-disable @typescript-eslint/no-explicit-any */
 
     export const templates = {
+'no-puzzle-clue': `Bu soʻz uchun ishora berilmagan`,
+'no-puzzle-words': `Soʻzlar yoʻq`,
       's00735d668cff3a0f': `Boshqotirma turi`,
 's008c5a6f1b7a2726': `Faylda so‘z topishmoq tasvirlanmagan.`,
 's032c13736048bf35': `Vertikal`,

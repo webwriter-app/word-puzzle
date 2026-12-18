@@ -9,13 +9,13 @@ import { state } from 'lit/decorators.js';
 import { str } from '@lit/localize';
 import { widgetMsg } from '@webwriter/lit/localize';
 import type { WebwriterWordPuzzle, CwContext } from '../widgets/webwriter-word-puzzle';
-import { WordClue, Cell, clueOrder, defaultCell, generateCrossword, generateCrosswordFromList } from '../model/crossword-gen';
+import { WordClue, Cell, clueOrder, defaultCell, generateCrosswordFromList } from '../model/crossword-gen';
 import { wordGraphemes, displayGrapheme, firstLetterGrapheme, getFillerGraphemes, sameGrapheme } from '../model/graphemes';
 import { newCellDOM } from './word-puzzle-cell';
 import { grid_styles } from './word-puzzle.styles'
 
 // Shoelace
-import "@shoelace-style/shoelace/dist/themes/light.css";
+import "@webwriter/lit/shoelace.css";
 
 const DEFAULT_DIMENSION: number = 9
 
@@ -689,34 +689,6 @@ export class WebwriterWordPuzzleGrid extends LitElement {
         this.setContext(this._cwContext)
     }
 
-    /**
-     * Dispatches an event to update the current words and clues.
-     * 
-     * @param {number} clue the updated clue number
-     */
-    setWordsClues(wordsClues: WordClue[]): void {
-        let setWordsClues = new CustomEvent("set-words-clues", {bubbles: true, composed: true, detail: wordsClues})
-        this.dispatchEvent(setWordsClues)
-    }
-    
-
-     /**
-     * Generates crossword puzzle based off of words in the clue box, without given coordinates.
-     * Calls the function in crossword-gen
-     * 
-     * @param {WordClue[]} wordsClues The list of words and clues from which to generate the crossword
-     * @returns {WordClue[]} 
-     */
-    generateCrossword(wordsCluesInput: WordClue[]): WordClue[] {
-        let {wordsAndClues, grid} = generateCrossword(wordsCluesInput, this.locale)
-        this.setWordsClues(wordsAndClues)
-        this.grid = grid
-
-        this.newCrosswordGridDOM(document)
-
-        return wordsAndClues
-    }
-
     // TODO Implement answer checking
     // It should compare the text content of the cell with the answer in this.grid
 
@@ -903,7 +875,7 @@ export class WebwriterWordPuzzleGrid extends LitElement {
         }
         this.builtFor = { wordsClues: this._wordsClues, type, locale }
         this.grid = generateCrosswordFromList(this._wordsClues, locale)
-        this.newCrosswordGridDOM(document)
+        this.newCrosswordGridDOM(this.ownerDocument)
         return (html`${this.gridEl}`)
     }
 

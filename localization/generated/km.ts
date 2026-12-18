@@ -9,6 +9,8 @@
     /* eslint-disable @typescript-eslint/no-explicit-any */
 
     export const templates = {
+'no-puzzle-clue': `គ្មានតម្រុយសម្រាប់ពាក្យនេះទេ`,
+'no-puzzle-words': `គ្មានពាក្យ`,
       's00735d668cff3a0f': `ប្រភេទល្បែង`,
 's008c5a6f1b7a2726': `ឯកសារមិនពិពណ៌នាអំពីល្បែងផ្គុំពាក្យទេ។`,
 's032c13736048bf35': `បញ្ឈរ`,

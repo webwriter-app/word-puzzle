@@ -9,6 +9,8 @@
     /* eslint-disable @typescript-eslint/no-explicit-any */
 
     export const templates = {
+'no-puzzle-clue': `Ba a ba da wata alama ga wannan kalmar ba`,
+'no-puzzle-words': `Babu kalmomi`,
       's00735d668cff3a0f': `Nau’in kacici-kacici`,
 's008c5a6f1b7a2726': `Fayil ɗin bai bayyana wasan kalmomi ba.`,
 's032c13736048bf35': `A tsaye`,

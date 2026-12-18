@@ -9,15 +9,17 @@
     /* eslint-disable @typescript-eslint/no-explicit-any */
 
     export const templates = {
+'no-puzzle-clue': `이 단어에 대한 힌트가 없습니다`,
+'no-puzzle-words': `단어 없음`,
       's00735d668cff3a0f': `퍼즐 유형`,
 's008c5a6f1b7a2726': `파일에 단어 퍼즐 설명이 없습니다.`,
-'s032c13736048bf35': `Down`,
+'s032c13736048bf35': `세로`,
 's0f350bc4e538e3ea': `단어`,
 's11d431ec3d1ca364': `단어 편집`,
 's24a1e8050d72f287': `크로스워드`,
 's255c598befd01e5a': `퍼즐 생성`,
 's289958fb66c0ec21': `단서`,
-'s29df917c1b19b804': `Across`,
+'s29df917c1b19b804': `가로`,
 's2ef6214897d50bc5': str`${0}, 행 ${1}, 열 ${2}`,
 's32c49edb048874a7': `화살표 키로 글자 사이를 이동합니다. Enter 또는 Space를 누르면 단어의 첫 글자를 표시하고, 이동한 뒤 마지막 글자를 표시합니다. Escape를 누르면 취소됩니다.`,
 's4b77b5180fde5e24': `답변 확인`,

@@ -9,15 +9,17 @@
     /* eslint-disable @typescript-eslint/no-explicit-any */
 
     export const templates = {
+'no-puzzle-clue': `Ingen ledtråd för det här ordet`,
+'no-puzzle-words': `Inga ord`,
       's00735d668cff3a0f': `Typ av pussel`,
 's008c5a6f1b7a2726': `Filen beskriver inte ett ordpussel.`,
-'s032c13736048bf35': `Ner`,
+'s032c13736048bf35': `Lodrätt`,
 's0f350bc4e538e3ea': `Ord`,
 's11d431ec3d1ca364': `Redigera ord`,
 's24a1e8050d72f287': `Korsord`,
 's255c598befd01e5a': `Generera pussel`,
 's289958fb66c0ec21': `Ledtrådar`,
-'s29df917c1b19b804': `Tvärs över`,
+'s29df917c1b19b804': `Vågrätt`,
 's2ef6214897d50bc5': str`${0}, rad ${1}, kolumn ${2}`,
 's32c49edb048874a7': `Flytta mellan bokstäver med piltangenterna. Enter eller blanksteg markerar det första tecknet i ett ord och, efter förflyttning, det sista. Escape avbryter.`,
 's4b77b5180fde5e24': `Kontrollera svaren`,

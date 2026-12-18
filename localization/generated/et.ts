@@ -9,6 +9,8 @@
     /* eslint-disable @typescript-eslint/no-explicit-any */
 
     export const templates = {
+'no-puzzle-clue': `Selle sõna kohta puudub vihje`,
+'no-puzzle-words': `Sõnu pole`,
       's00735d668cff3a0f': `Puzzle tüüp`,
 's008c5a6f1b7a2726': `Fail ei kirjelda sõnamõistatust.`,
 's032c13736048bf35': `Alla`,
@@ -17,7 +19,7 @@
 's24a1e8050d72f287': `Ristsõna`,
 's255c598befd01e5a': `Genereeri mõistatus`,
 's289958fb66c0ec21': `Vihjeid`,
-'s29df917c1b19b804': `Üle`,
+'s29df917c1b19b804': `Paremale`,
 's2ef6214897d50bc5': str`${0}, rida ${1}, veerg ${2}`,
 's32c49edb048874a7': `Liigu tähtede vahel nooleklahvidega. Enter või tühik märgib sõna esimese tähe ja pärast liikumist viimase tähe. Escape tühistab.`,
 's4b77b5180fde5e24': `Kontrollida vastuseid`,

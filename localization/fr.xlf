@@ -4,11 +4,11 @@
     <body>
       <trans-unit id="s29df917c1b19b804">
         <source>Across</source>
-        <target>De l'autre côté</target>
+        <target>Horizontalement</target>
       </trans-unit>
       <trans-unit id="s032c13736048bf35">
         <source>Down</source>
-        <target>En bas</target>
+        <target>Verticalement</target>
       </trans-unit>
       <trans-unit id="s11d431ec3d1ca364">
         <source>Edit words</source>
@@ -97,6 +97,14 @@
 <trans-unit id="sf0b51a82d3e78f19">
   <source>The layout of the puzzle in the file is not valid.</source><target>La disposition de la grille dans le fichier est invalide.</target>
 </trans-unit>
-</body>
+<trans-unit id="no-puzzle-words">
+        <source>No words</source>
+        <target>Aucun mot</target>
+      </trans-unit>
+    <trans-unit id="no-puzzle-clue">
+        <source>No clue provided for this word</source>
+        <target>Aucun indice pour ce mot</target>
+      </trans-unit>
+    </body>
   </file>
 </xliff>

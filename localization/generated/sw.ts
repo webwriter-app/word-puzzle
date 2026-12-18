@@ -9,6 +9,8 @@
     /* eslint-disable @typescript-eslint/no-explicit-any */
 
     export const templates = {
+'no-puzzle-clue': `Hakuna kidokezo cha neno hili`,
+'no-puzzle-words': `Hakuna maneno`,
       's00735d668cff3a0f': `Aina ya fumbo`,
 's008c5a6f1b7a2726': `Faili haielezi fumbo la maneno.`,
 's032c13736048bf35': `Wima`,

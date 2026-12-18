@@ -9,9 +9,11 @@
     /* eslint-disable @typescript-eslint/no-explicit-any */
 
     export const templates = {
+'no-puzzle-clue': `這個單字沒有提示`,
+'no-puzzle-words': `沒有單字`,
       's00735d668cff3a0f': `拼圖類型`,
 's008c5a6f1b7a2726': `檔案未描述文字謎題。`,
-'s032c13736048bf35': `下降`,
+'s032c13736048bf35': `縱向`,
 's0f350bc4e538e3ea': `詞彙`,
 's11d431ec3d1ca364': `編輯字詞`,
 's24a1e8050d72f287': `填字遊戲`,

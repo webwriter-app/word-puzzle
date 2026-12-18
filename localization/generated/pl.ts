@@ -9,15 +9,17 @@
     /* eslint-disable @typescript-eslint/no-explicit-any */
 
     export const templates = {
+'no-puzzle-clue': `Brak podpowiedzi do tego słowa`,
+'no-puzzle-words': `Brak słów`,
       's00735d668cff3a0f': `Typ układanki`,
 's008c5a6f1b7a2726': `Plik nie opisuje łamigłówki słownej.`,
-'s032c13736048bf35': `W dół`,
+'s032c13736048bf35': `Pionowo`,
 's0f350bc4e538e3ea': `Słowa`,
 's11d431ec3d1ca364': `Edytuj słowa`,
 's24a1e8050d72f287': `Krzyżówka`,
 's255c598befd01e5a': `Generowanie puzzli`,
 's289958fb66c0ec21': `Wskazówki`,
-'s29df917c1b19b804': `W poprzek`,
+'s29df917c1b19b804': `Poziomo`,
 's2ef6214897d50bc5': str`${0}, wiersz ${1}, kolumna ${2}`,
 's32c49edb048874a7': `Użyj strzałek, aby poruszać się między literami. Enter lub spacja oznacza pierwszą literę słowa, a po przesunięciu jego ostatnią. Escape anuluje.`,
 's4b77b5180fde5e24': `Sprawdź odpowiedzi`,

@@ -9,6 +9,8 @@
     /* eslint-disable @typescript-eslint/no-explicit-any */
 
     export const templates = {
+'no-puzzle-clue': `Không có gợi ý cho từ này`,
+'no-puzzle-words': `Không có từ nào`,
       's00735d668cff3a0f': `Loại câu đố`,
 's008c5a6f1b7a2726': `Tệp không mô tả trò chơi ô chữ.`,
 's032c13736048bf35': `Hàng dọc`,

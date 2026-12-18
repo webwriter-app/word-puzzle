@@ -9,6 +9,8 @@
     /* eslint-disable @typescript-eslint/no-explicit-any */
 
     export const templates = {
+'no-puzzle-clue': `Нема подсказка за овој збор`,
+'no-puzzle-words': `Нема зборови`,
       's00735d668cff3a0f': `Вид на сложувалка`,
 's008c5a6f1b7a2726': `Датотеката не опишува загатка со зборови.`,
 's032c13736048bf35': `Вертикално`,

@@ -25,8 +25,9 @@ describe("<webwriter-word-puzzle> signals", function () {
   it("publishes stable progress and solved signals for a crossword", async function () {
     const widget = await open("Crossword-Animals") as any;
     await until(() => wordsOf(widget).length === 11, "words");
-    const { progress, solved } = widget.signals;
-    assert.strictEqual(widget.signals.progress, progress, "the signal instance changed");
+    const progress = widget.signals.progress.signal;
+    const solved = widget.signals.solved.signal;
+    assert.strictEqual(widget.signals.progress.signal, progress, "the signal instance changed");
     const { grid } = parts(widget);
     const cells = await until(() => {
       const found = [...grid.gridEl.querySelectorAll('.cell[answer="true"]')] as HTMLElement[];
@@ -52,10 +53,9 @@ describe("<webwriter-word-puzzle> signals", function () {
 
   it("declares each published signal with the shape of its value", async function () {
     const widget = await open("Crossword-Animals") as any;
-    const declared = widget.constructor.signals as Record<string, { shape: string }>;
-    assert.deepEqual(Object.keys(declared).sort(), Object.keys(widget.signals).sort());
+    const declared = widget.signals as Record<string, { shape: string; signal: { get(): unknown } }>;
     assert.deepEqual(Object.fromEntries(Object.entries(declared).map(([name, { shape }]) => [name, shape])), { progress: "number", solved: "boolean" });
-    for (const [name, { shape }] of Object.entries(declared)) assert.typeOf(widget.signals[name].get(), shape, name);
+    for (const [name, { shape, signal }] of Object.entries(declared)) assert.typeOf(signal.get(), shape, name);
   });
 
   it("counts the words found in find-the-words", async function () {
@@ -64,7 +64,7 @@ describe("<webwriter-word-puzzle> signals", function () {
     const { grid } = parts(widget);
     await until(() => grid.gridEl?.querySelector(".cell"), "cells");
     const total = grid._wordsClues.filter((entry: any) => entry.x != null).length;
-    assert.equal(widget.signals.progress.get(), 0);
+    assert.equal(widget.signals.progress.signal.get(), 0);
     const word = grid._wordsClues.find((entry: any) => entry.x != null && entry.across);
     const length = [...word.word].filter(letter => /\p{L}/u.test(letter)).length;
     cellAt(grid, word.x, word.y + length - 1).scrollIntoView({ block: "center" });
@@ -72,10 +72,10 @@ describe("<webwriter-word-puzzle> signals", function () {
     cellAt(grid, word.x, word.y).dispatchEvent(pointer("pointerdown", from.x, from.y));
     grid.gridEl.dispatchEvent(pointer("pointermove", to.x, to.y));
     grid.gridEl.dispatchEvent(pointer("pointerup", to.x, to.y));
-    await until(() => widget.signals.progress.get() > 0, "progress after a word");
-    assert.approximately(widget.signals.progress.get(), 1 / total, 1e-9);
+    await until(() => widget.signals.progress.signal.get() > 0, "progress after a word");
+    assert.approximately(widget.signals.progress.signal.get(), 1 / total, 1e-9);
     widget.clearAnswers();
-    await until(() => widget.signals.progress.get() === 0, "progress after clearing");
+    await until(() => widget.signals.progress.signal.get() === 0, "progress after clearing");
   });
 
   it("solves a find-the-words puzzle that lists a word twice once every word is found", async function () {
@@ -89,20 +89,20 @@ describe("<webwriter-word-puzzle> signals", function () {
     await until(() => grid.gridEl?.querySelector('.cell[data-x="2"][data-y="0"]'), "cells");
     const mark = (from: HTMLElement, to: HTMLElement) => { from.focus(); press(from, "Enter"); to.focus(); press(to, "Enter"); };
     mark(cellAt(grid, 0, 0), cellAt(grid, 0, 2));
-    await until(() => widget.signals.progress.get() > 0, "progress after Cat");
-    assert.approximately(widget.signals.progress.get(), 0.5, 1e-9);
+    await until(() => widget.signals.progress.signal.get() > 0, "progress after Cat");
+    assert.approximately(widget.signals.progress.signal.get(), 0.5, 1e-9);
     mark(cellAt(grid, 0, 0), cellAt(grid, 2, 0));
-    await until(() => widget.signals.solved.get(), "solved");
+    await until(() => widget.signals.solved.signal.get(), "solved");
   });
 
   it("a receiver reads the signal and reacts to changes", async function () {
     const widget = await open("Crossword-Animals") as any;
     await until(() => wordsOf(widget).length === 11, "words");
-    const seen: number[] = [widget.signals.progress.get()];
+    const seen: number[] = [widget.signals.progress.signal.get()];
     const lifetime = new AbortController();
     const { grid } = parts(widget);
     const cell = await until(() => grid.gridEl?.querySelector('.cell[answer="true"]') as HTMLElement | null, "a cell");
-    const poll = setInterval(() => { const value = widget.signals.progress.get(); if (seen.at(-1) !== value) seen.push(value); }, 20);
+    const poll = setInterval(() => { const value = widget.signals.progress.signal.get(); if (seen.at(-1) !== value) seen.push(value); }, 20);
     lifetime.signal.addEventListener("abort", () => clearInterval(poll));
     cell.querySelector(".cell-letter")!.textContent = grid.grid[Number(cell.getAttribute("grid-row"))][Number(cell.getAttribute("grid-col"))].answer;
     await until(() => seen.length > 1, "a change");

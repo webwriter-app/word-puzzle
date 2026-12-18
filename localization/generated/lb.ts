@@ -9,6 +9,8 @@
     /* eslint-disable @typescript-eslint/no-explicit-any */
 
     export const templates = {
+'no-puzzle-clue': `Keen Hiweis fir dëst Wuert`,
+'no-puzzle-words': `Keng Wierder`,
       's00735d668cff3a0f': `Aart vum Rätsel`,
 's008c5a6f1b7a2726': `De Fichier beschreift kee Wuertspill.`,
 's032c13736048bf35': `Vertikal`,

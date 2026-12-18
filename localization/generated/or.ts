@@ -9,9 +9,11 @@
     /* eslint-disable @typescript-eslint/no-explicit-any */
 
     export const templates = {
+'no-puzzle-clue': `ଏହି ଶବ୍ଦ ପାଇଁ କୌଣସି ସୂଚନା ଦିଆଯାଇନାହିଁ`,
+'no-puzzle-words': `କୌଣସି ଶବ୍ଦ ନାହିଁ`,
       's00735d668cff3a0f': `ପହେଳିର ପ୍ରକାର`,
 's008c5a6f1b7a2726': `ଫାଇଲ୍ ଶବ୍ଦ ପଜଲ୍ ବର୍ଣ୍ଣନା କରେନାହିଁ।`,
-'s032c13736048bf35': `ତଳକୁ`,
+'s032c13736048bf35': `ଉପରୁ ତଳକୁ`,
 's0f350bc4e538e3ea': `ଶବ୍ଦ`,
 's11d431ec3d1ca364': `ଶବ୍ଦ ସମ୍ପାଦନ କରନ୍ତୁ`,
 's24a1e8050d72f287': `ଶବ୍ଦଜାଲ`,

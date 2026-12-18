@@ -22,7 +22,7 @@
 <target>আড়াআড়ি</target></trans-unit>
 <trans-unit id="s032c13736048bf35">
   <source>Down</source>
-<target>নিচের দিকে</target></trans-unit>
+<target>উপর থেকে নিচে</target></trans-unit>
 <trans-unit id="s00735d668cff3a0f">
   <source>Puzzle Type</source>
 <target>ধাঁধার ধরন</target></trans-unit>
@@ -84,6 +84,14 @@
 <trans-unit id="sf0b51a82d3e78f19">
   <source>The layout of the puzzle in the file is not valid.</source><target>ফাইলের ধাঁধার বিন্যাসটি অবৈধ।</target>
 </trans-unit>
-</body>
+<trans-unit id="no-puzzle-words">
+        <source>No words</source>
+        <target>কোনো শব্দ নেই</target>
+      </trans-unit>
+    <trans-unit id="no-puzzle-clue">
+        <source>No clue provided for this word</source>
+        <target>এই শব্দের জন্য কোনো সূত্র দেওয়া হয়নি</target>
+      </trans-unit>
+    </body>
 </file>
 </xliff>

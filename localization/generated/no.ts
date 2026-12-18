@@ -9,15 +9,17 @@
     /* eslint-disable @typescript-eslint/no-explicit-any */
 
     export const templates = {
+'no-puzzle-clue': `Ingen ledetråd for dette ordet`,
+'no-puzzle-words': `Ingen ord`,
       's00735d668cff3a0f': `Puslespilltype`,
 's008c5a6f1b7a2726': `Filen beskriver ikke en ordoppgave.`,
-'s032c13736048bf35': `Ned`,
+'s032c13736048bf35': `Loddrett`,
 's0f350bc4e538e3ea': `Ord`,
 's11d431ec3d1ca364': `Rediger ord`,
 's24a1e8050d72f287': `Kryssord`,
 's255c598befd01e5a': `Generer puslespill`,
 's289958fb66c0ec21': `Ledetråder`,
-'s29df917c1b19b804': `På tvers`,
+'s29df917c1b19b804': `Vannrett`,
 's2ef6214897d50bc5': str`${0}, rad ${1}, kolonne ${2}`,
 's32c49edb048874a7': `Bruk piltastene til å flytte mellom bokstaver. Enter eller mellomrom markerer den første bokstaven i et ord og, etter flytting, den siste. Escape avbryter.`,
 's4b77b5180fde5e24': `Sjekk svarene`,

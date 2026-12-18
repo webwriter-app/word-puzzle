@@ -9,15 +9,17 @@
     /* eslint-disable @typescript-eslint/no-explicit-any */
 
     export const templates = {
+'no-puzzle-clue': `Šiam žodžiui užuominos nėra`,
+'no-puzzle-words': `Nėra žodžių`,
       's00735d668cff3a0f': `Dėlionės tipas`,
 's008c5a6f1b7a2726': `Faile neaprašytas žodžių galvosūkis.`,
-'s032c13736048bf35': `Žemyn`,
+'s032c13736048bf35': `Vertikaliai`,
 's0f350bc4e538e3ea': `Žodžiai`,
 's11d431ec3d1ca364': `Redaguoti žodžius`,
 's24a1e8050d72f287': `Kryžiažodis`,
 's255c598befd01e5a': `Sukurti dėlionę`,
 's289958fb66c0ec21': `Užuominos`,
-'s29df917c1b19b804': `Per`,
+'s29df917c1b19b804': `Horizontaliai`,
 's2ef6214897d50bc5': str`${0}, eilutė ${1}, stulpelis ${2}`,
 's32c49edb048874a7': `Rodyklių klavišais judėkite tarp raidžių. Enter arba tarpo klavišas pažymi pirmąjį žodžio simbolį, o pajudėjus – paskutinį. Escape atšaukia.`,
 's4b77b5180fde5e24': `Patikrinkite atsakymus`,

@@ -5,14 +5,15 @@
  * @module crossword
  * @mergeModuleWith webwriter-word-puzzles
  */
-import { html, render } from 'lit';
+import { html, nothing } from 'lit';
+import { keyed } from 'lit/directives/keyed.js';
 import { property, query } from 'lit/decorators.js';
 import type { WebwriterWordPuzzle } from '../widgets/webwriter-word-puzzle';
 import { WordClue } from '../model/crossword-gen';
 import { cluebox_styles } from './word-puzzle.styles'
 
 // Shoelace
-import "@shoelace-style/shoelace/dist/themes/light.css";
+import "@webwriter/lit/shoelace.css";
 import SlButton from "@shoelace-style/shoelace/dist/components/button/button.component.js";
 import SlDrawer from "@shoelace-style/shoelace/dist/components/drawer/drawer.component.js";
 import SlIcon from "@shoelace-style/shoelace/dist/components/icon/icon.component.js";
@@ -71,210 +72,128 @@ export class WebwriterWordPuzzleClueboxInput extends LitElementWw {
     @query("sl-drawer")
     accessor drawer: SlDrawer
 
-    /**
-     * Dispatches an event to update the current words and clues.
-     * 
-     * @param {number} clue the updated clue number
-     */
-    setWordsClues(wordsClues: WordClue[]): void {
-        let setWordsClues = new CustomEvent("set-words-clues", {bubbles: true, composed: true, detail: wordsClues})
-        this.dispatchEvent(setWordsClues)
-    }
-
-    /**
-     * Event handler that triggers crossword generation
-     */
-    triggerCwGeneration() {
-        this.getNewWords()
-        if(this._wordsClues.length != 0) {
-            const genClicked = new CustomEvent("generateCw", {bubbles: true, composed: true})
-            this.dispatchEvent(genClicked)
+    /** Submit the list once. Only the final layout belongs in the document. */
+    private async triggerCwGeneration() {
+        const active = this.shadowRoot?.activeElement?.closest("td")
+        const index = active?.closest("tr")?.sectionRowIndex
+        const words = this.readRows().filter(entry => entry.word)
+        this.dispatchEvent(new CustomEvent("generateCw", { detail: words }))
+        await this.updateComplete
+        if (index != null && active && !active.isConnected && this.drawer?.open) {
+            const rows = this.clueboxInput.tBodies[0].rows
+            rows[Math.min(index, rows.length - 1)]?.cells[active.cellIndex]?.focus()
         }
     }
 
-    /**
-     * Extracts the words from the cluebox.
-     * Calls {@link setWordsClues}
-     * 
-     */
-    getNewWords() {
-        let wordsAndClues: WordClue[] = []
-        const rows = this.clueboxInput.querySelectorAll("tbody tr")
+    /** New and removed rows are local until the author generates the puzzle. */
+    private draft?: { source: WordClue[]; rows: WordClue[] }
 
-        let words: (string | null)[] = Array.from(rows).map(row => 
-                row.querySelector("td")?.textContent?.trim() || null
-        )
-
-        // Hard-coded the row here
-        let clues: (string | null)[] = Array.from(rows).map(row => 
-                row.querySelectorAll("td")[2]?.textContent?.trim() || null
-        )
-
-        for (let i = 0; i < words.length; i++) {
-            if(words[i] != null) {
-                wordsAndClues.push({word: words[i]!, clueText: clues[i]})
-            }
-        }
-        this.setWordsClues(wordsAndClues)
-        return this._wordsClues
+    private readRows(): WordClue[] {
+        return Array.from(this.clueboxInput.tBodies[0].rows, row => ({
+            word: row.querySelector(".word")?.textContent?.trim() ?? "",
+            clueText: row.querySelector(".clue")?.textContent?.trim() || null,
+        }))
     }
 
     showDrawer() {
         this.drawer.show()
-        this.clueboxInput.tBodies[0].rows[0].cells[0].focus()
     }
 
     hideDrawer() {
         this.drawer.hide()
     }
 
-    drawerKeyHandler(event: KeyboardEvent): void {
-        this.ctrlHandler(event)
+    private restoreFocus() {
+        // Shoelace first restores document.activeElement, which is the outer widget.
+        const doc = this.ownerDocument
+        doc.defaultView?.setTimeout(() => {
+            if (!this.isConnected || this.drawer?.open !== false || this.ownerDocument !== doc) return
+            if (doc.activeElement === doc.body || doc.activeElement === this.parentComponent) {
+                this.parentComponent.shadowRoot?.getElementById("edit-words")?.focus({ preventScroll: true })
+            }
+        }, 0)
+    }
+
+    private drawerKeyHandler(event: KeyboardEvent) {
+        if (event.defaultPrevented || event.isComposing) return
         if (event.key === "Escape") {
+            event.preventDefault()
             event.stopPropagation()
             this.hideDrawer()
-        }
-    }
-
-    /** Event handler for stopping control propagation and rendering
-     * 
-     */
-    ctrlHandler(event: KeyboardEvent): void {
-        if (event.ctrlKey && event.key === "Enter") {
+        } else if (event.ctrlKey && event.key === "Enter") {
+            event.preventDefault()
             event.stopPropagation()
             this.triggerCwGeneration()
-        }
-        else if(event.ctrlKey)
+        } else if (event.key === "Tab" && this.ownerDocument.designMode === "on"
+            && !event.altKey && !event.ctrlKey && !event.metaKey) {
+            // In a designMode document Chrome leaves Tab on the focused control.
+            const controls = Array.from(this.drawer.querySelectorAll<HTMLElement>("[contenteditable], sl-button"))
+            const current = controls.indexOf(event.target as HTMLElement)
+            const next = controls[current + (event.shiftKey ? -1 : 1)]
+            event.preventDefault()
             event.stopPropagation()
-    }
-
-
-    /**
-     * Handler for deleting the row corresponding to the clicked button.
-     * 
-     * @param {Event} e Click event of the button
-     */
-    deleteRow(e: Event) {
-        const button = e.target as Element
-        const trow = button.closest("tr")
-        const tBody = trow?.closest("tbody")
-        if(!trow || !tBody) return
-        if(tBody.childElementCount > 5) {
-            trow.remove()
-        }else {
-            // Clear content if four or less rows remaining
-            const [td1, _, td2] = trow.querySelectorAll("td");
-            td1.textContent = "";
-            td2.textContent = "";
+            if (next) next.focus()
+            else this.hideDrawer()
         }
     }
 
-    /** Appends an empty row to the input table. */
-    addRow() {
-        let newRow = this.clueboxInput.tBodies[0].insertRow()
-
-        render(this.new_row_template_inner(), newRow, { creationScope: this.renderOptions.creationScope })
+    private async changeRows(rows: WordClue[], focus: number) {
+        this.draft = { source: this._wordsClues, rows }
+        this.requestUpdate()
+        await this.updateComplete
+        this.clueboxInput?.tBodies[0].rows[focus]?.cells[0].focus()
     }
 
-    /**
-     * Lit HTML template for adding a new row to cluebox input element.
-     * Used in {@link WwWordPuzzlesCwCluebox.addRow() | addRow()}
-     */
-    new_row_template_inner() {
-        return html`
-                <td contenteditable></td>
-                ${this.parentComponent.type == "crossword" ? html`
-                <td></td>
-                <td contenteditable></td>` : html``}
-                <td class="button-cell" tabindex="-1">
-                    <div class="button-cell-div">
-                        <sl-button title="${this.msg("Delete row")}" size="small" class="minus-button" variant="default" circle @click=${(e: Event) => this.deleteRow(e)}>
-                            <div class="sl-icon-div"><sl-icon src=${minus} label=${this.msg("Delete row")}></sl-icon></div>
-                        </sl-button>
-                </div>
-                </td>
-        `
-    
+    private deleteRow(index: number) {
+        const rows = this.readRows()
+        if (rows.length > 5) rows.splice(index, 1)
+        else rows[index] = { word: "" }
+        return this.changeRows(rows, Math.min(index, rows.length - 1))
+    }
+
+    addRow() {
+        const rows = this.readRows()
+        return this.changeRows([...rows, { word: "" }], rows.length)
     }
 
     renderClueboxInput() {
-        const clueboxInputRender = []
-
-        const clueboxButtonCell = html`<td class="button-cell" tabindex="-1">
-                <div class="button-cell-div">
-                        <sl-button title=${this.msg("Delete row")} size="small" class="minus-button" variant="default" circle @click=${(e: Event) => this.deleteRow(e)}>
-                            <div class="sl-icon-div"><sl-icon src=${minus} label=${this.msg("Delete row")}></sl-icon></div>
-                        </sl-button>
-                </div>
-            </td>`
-
-        if(this._wordsClues != null) {
-            let i = 0
-            for(i < 0; i < this._wordsClues.length; i++) {
-                if(this._wordsClues[i].word != "") {
-                    if(this.parentComponent.type == "crossword") {
-                        clueboxInputRender.push(this._wordsClues[i].clueText != "" 
-                            ? html`<tr><td contenteditable>${this._wordsClues[i].word}</td>
-                            <td></td><td contenteditable>${this._wordsClues[i].clueText}</td>${clueboxButtonCell}</tr>`
-                            : html`<td contenteditable>${this._wordsClues[i].word}</td>
-                            <td></td><td contenteditable></td>
-                            ${clueboxButtonCell}</tr>`
-                            )
-
-                    }else {
-                        clueboxInputRender.push(html`<tr><td contenteditable>${this._wordsClues[i].word}</td><td></td>${clueboxButtonCell}</tr>`)
-                    }
-                }
-                else {
-                    clueboxInputRender.push(html`<tr>${this.new_row_template_inner()}</tr>`)
-                }
-            }
-            // Always have at least 5 rows present
-            if(i < 5) {
-                let empty = 5 - i
-                for(empty; empty > 0; empty--) {
-                    clueboxInputRender.push(html`<tr>${this.new_row_template_inner()}</tr>`)
-                }
-            }
-        } else {
-            for(let i = 0; i < 5; i++) {
-                clueboxInputRender.push(html`<tr>${this.new_row_template_inner()}</tr>`)
-            }
-        }
-
-        const wordColumnWidthStyle = this.parentComponent.type == "crossword" ? "width: 30%" : "width: 100%"
-
-
-        /** 
-        * cluebox template
-        */
+        const crossword = this.parentComponent.type === "crossword"
+        const rows = this.draft?.source === this._wordsClues ? this.draft.rows : this._wordsClues
+        const words = this.msg("Words")
+        const clues = this.msg("Clues")
+        const remove = this.msg("Delete row")
         return html`
-            <table class="clueboxInput" @keydown=${this.ctrlHandler}>
+            <table class="clueboxInput" aria-label=${this.msg("Edit words")}>
                 <colgroup>
-                <col style=${wordColumnWidthStyle}>
-                <col class="button-column">
-                ${this.parentComponent.type == "crossword" ? html`<col class="clue-column">` : html``}
-            </colgroup>
-            <thead>
-                <tr>
-                    <th style=${wordColumnWidthStyle}>${this.msg("Words")}</th>
-                    <th class="button-header-cell"> 
-                    <div class="plus-button-div">
-                        <sl-button title="${this.msg("Add rows")}" size="small"
-                        class="plus-button" variant="default" 
-                        circle @click=${() => this.addRow()}>
-                        <div class="sl-icon-div"><sl-icon src=${plus} label=${this.msg("Add rows")}></sl-icon></div>
-                    </sl-button>
-                    </div>
-                    </th>
-                    ${this.parentComponent.type == "crossword" ? html`<th class="clue-column">${this.msg("Clues")}</th>` : html``}
-                </tr>
-            </thead>
-            <tbody>
-                ${clueboxInputRender}
-            </tbody>
-            </table>
-            `      
+                    <col style=${crossword ? "width: 30%" : nothing}>
+                    <col class="button-column">
+                    ${crossword ? html`<col>` : nothing}
+                </colgroup>
+                <thead>
+                    <tr>
+                        <th scope="col">${words}</th>
+                        <th scope="col" class="button-header-cell">
+                            <sl-button title=${this.msg("Add rows")} size="small" class="plus-button" circle @click=${this.addRow}>
+                                <sl-icon src=${plus} label=${this.msg("Add rows")}></sl-icon>
+                            </sl-button>
+                        </th>
+                        ${crossword ? html`<th scope="col">${clues}</th>` : nothing}
+                    </tr>
+                </thead>
+                ${keyed(rows, html`<tbody>
+                    ${Array.from({ length: Math.max(rows.length, 5) }, (_, index) => html`
+                        <tr>
+                            <td contenteditable="plaintext-only" class="word" aria-label="${words} ${index + 1}">${rows[index]?.word ?? ""}</td>
+                            <td class="button-cell">
+                                <sl-button title="${remove} ${index + 1}" size="small" class="minus-button" circle @click=${() => this.deleteRow(index)}>
+                                    <sl-icon src=${minus} label="${remove} ${index + 1}"></sl-icon>
+                                </sl-button>
+                            </td>
+                            ${crossword ? html`<td contenteditable="plaintext-only" class="clue" aria-label="${clues} ${index + 1}">${rows[index]?.clueText ?? ""}</td>` : nothing}
+                        </tr>
+                    `)}
+                </tbody>`)}
+            </table>`
     }
 
     reloadUnplacedMarkers(wordsClues: WordClue[]) {
@@ -300,9 +219,14 @@ export class WebwriterWordPuzzleClueboxInput extends LitElementWw {
         */
         
         const sl_drawer = html`
-                <sl-drawer @keydown=${this.drawerKeyHandler} contained position="relative">
+                <sl-drawer @keydown=${this.drawerKeyHandler} @sl-after-hide=${this.restoreFocus} contained position="relative"
+                    @sl-initial-focus=${(event: Event) => {
+                        event.preventDefault()
+                        this.clueboxInput.tBodies[0].rows[0].cells[0].focus()
+                    }}>
+                    <span slot="label" class="drawer-label">${this.msg("Edit words")}</span>
                     ${this.renderClueboxInput()}
-                    <sl-button title="Ctrl+Enter" variant="success" @click=${() => {this.triggerCwGeneration();}}>
+                    <sl-button title="Ctrl+Enter" variant="success" @click=${this.triggerCwGeneration}>
                         <sl-icon slot="prefix" src=${magic_wand}></sl-icon>
                         ${this.msg("Generate puzzle")}
                     </sl-button>
