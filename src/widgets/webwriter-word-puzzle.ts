@@ -4,6 +4,7 @@
  * @packageDocumentation
  * @module crossword
  */
+import { checkFileSize } from '@webwriter/widget/messages/shared';
 import { html, PropertyValues } from 'lit';
 import { customElement, property, state } from 'lit/decorators.js';
 
@@ -21,7 +22,7 @@ import { type MsgFn } from "@lit/localize";
 import { sourceLocale, targetLocales } from "../../localization/generated/locale-codes";
 
 // Shoelace
-import "@shoelace-style/shoelace/dist/themes/light.css";
+import "@webwriter/lit/shoelace.css";
 
 // Buttons
 import SlButton from "@shoelace-style/shoelace/dist/components/button/button.component.js";
@@ -80,21 +81,11 @@ export interface CwContext {
 export class WebwriterWordPuzzle extends LitElementWw {
     static dataType = "application/json";
 
-    static convertFrom = {
-        dl: "loadDl",
-        ul: "loadList",
-        ol: "loadList",
-        ".csv": "importCsv",
-        ".txt": "importText",
-        ".json": "importJson",
-    }
-
-    static convertTo = {
-        dl: "toDl",
-        "text/csv": "exportCsv",
-        "text/plain": "exportText",
-        "application/json": "exportJson",
-    }
+    static conversions = {
+        dl: { from: "loadDl", to: "toDl" },
+        ul: { from: "loadList" },
+        ol: { from: "loadList" },
+    };
 
     static styles = crossword_styles
 
@@ -106,34 +97,33 @@ export class WebwriterWordPuzzle extends LitElementWw {
         "webwriter-word-puzzle-cluebox-input": WebwriterWordPuzzleClueboxInput
     }
 
-    static options = {
-        type: {
-            type: "select" as const,
-            group: "puzzle",
-            label: (widget: {msg: MsgFn}) => widget.msg("Puzzle Type"),
-            options: [
-                { value: "crossword", label: (widget: {msg: MsgFn}) => widget.msg("Crossword") },
-                { value: "find-the-words", label: (widget: {msg: MsgFn}) => widget.msg("Find the words") },
-            ],
-        },
-    }
-
-    static signals = {
-        /** The share of the puzzle the reader has solved, from 0 to 1: letters that match the answers in a crossword, words found in find-the-words. Not saved: it starts at 0 on every load. */
-        progress: { shape: "number", label: "Progress" },
-        /** True once `progress` reaches 1: every letter is right, or every word is found. */
-        solved: { shape: "boolean", label: "Solved" },
-    }
-
-    static optionGroups = {
-        puzzle: { label: (widget: {msg: MsgFn}) => widget.msg("Puzzle"), collapsible: true, advanced: false },
-    }
-
-    static actions = {
-        editWords: { label: (widget: {msg: MsgFn}) => widget.msg("Edit words"), group: "puzzle", icon: "Edit", intent: "default" as const },
-        checkAnswers: { label: (widget: {msg: MsgFn}) => widget.msg("Check answers"), group: "puzzle", icon: "Check", intent: "default" as const },
-        generatePuzzle: { label: (widget: {msg: MsgFn}) => widget.msg("Generate puzzle"), group: "puzzle", confirm: (widget: {msg: MsgFn}) => widget.msg("Place the words on a new grid? The current layout is replaced."), intent: "danger" as const },
-        clearAnswers: { label: (widget: {msg: MsgFn}) => widget.msg("Clear answers"), group: "puzzle", confirm: (widget: {msg: MsgFn}) => widget.msg("Clear all letters and found words?"), intent: "danger" as const },
+    get options() {
+        return {
+            importCsv: { type: "file" as const, accept: ".csv", label: { _: "Import CSV", de: "CSV importieren" } },
+            importText: { type: "file" as const, accept: ".txt", label: { _: "Import text", de: "Text importieren" } },
+            importJson: { type: "file" as const, accept: ".json", label: { _: "Import JSON", de: "JSON importieren" } },
+            exportCsv: { type: "button" as const, label: { _: "Export CSV", de: "CSV exportieren" } },
+            exportText: { type: "button" as const, label: { _: "Export text", de: "Text exportieren" } },
+            exportJson: { type: "button" as const, label: { _: "Export JSON", de: "JSON exportieren" } },
+            puzzle: {
+                label: this.msg("Puzzle"),
+                open: true,
+                controls: {
+                    type: {
+                        type: "select" as const,
+                        label: this.msg("Puzzle Type"),
+                        options: [
+                            { value: "crossword", label: this.msg("Crossword") },
+                            { value: "find-the-words", label: this.msg("Find the words") },
+                        ],
+                    },
+                    editWords: { type: "button" as const, label: this.msg("Edit words"), icon: "Edit", intent: "default" as const },
+                    checkAnswers: { type: "button" as const, label: this.msg("Check answers"), icon: "Check", intent: "default" as const },
+                    generatePuzzle: { type: "button" as const, label: this.msg("Generate puzzle"), confirm: this.msg("Place the words on a new grid? The current layout is replaced."), intent: "danger" as const },
+                    clearAnswers: { type: "button" as const, label: this.msg("Clear answers"), confirm: this.msg("Clear all letters and found words?"), intent: "danger" as const },
+                },
+            },
+        }
     }
 
     // drawer: the editor reads the labels again after a language change.
@@ -154,11 +144,12 @@ export class WebwriterWordPuzzle extends LitElementWw {
 
     readonly #progress = signal(0);
 
-    /** @internal The readable signals that `static signals` declares. */
     readonly signals = {
-        progress: computed(() => this.#progress.get()),
-        solved: computed(() => this.#progress.get() >= 1),
-    };
+        /** The share of the puzzle the reader has solved, from 0 to 1: letters that match the answers in a crossword, words found in find-the-words. Not saved: it starts at 0 on every load. */
+        progress: { signal: computed(() => this.#progress.get()), shape: "number", label: "Progress" },
+        /** True once `progress` reaches 1: every letter is right, or every word is found. */
+        solved: { signal: computed(() => this.#progress.get() >= 1), shape: "boolean", label: "Solved" },
+    }
 
     /**
      * `crossword` (default): numbered empty cells and the clues under Across and Down; readers type the answers and check them.
@@ -205,15 +196,16 @@ export class WebwriterWordPuzzle extends LitElementWw {
         this.gridW.setAttribute("exportparts", "cell")
         this.clueW.setAttribute("part", "clues")
         this.gridW.grid = Array.from({ length: 8 }, () => Array(8).fill(defaultCell()))
-        this.gridW.newCrosswordGridDOM(document)
+        this.gridW.newCrosswordGridDOM(this.ownerDocument)
 
         this.setWordsCluesChildren(this._wordsClues, false)
 
         this.addEventListener("keydown", stopCtrlPropagation )
-        this.addEventListener("generateCw", () => this.generateCwHandler())
+        this.clueInpW.addEventListener("generateCw", event => {
+            if (this.#permissions.editing) this.#placeWords((event as CustomEvent<WordClue[]>).detail)
+        })
         this.addEventListener("set-context", (e) => this.setContextHandler(e as CustomEvent<CwContext>))
         this.addEventListener("set-progress", (e) => this.#progress.set((e as CustomEvent<number>).detail))
-        this.addEventListener("set-words-clues", (e) => this.setWordsCluesChildren((e as CustomEvent<WordClue[]>).detail, true))
     }
 
     private createChild<T extends HTMLElement & { parentComponent: WebwriterWordPuzzle }>(tag: string): T {
@@ -245,15 +237,15 @@ export class WebwriterWordPuzzle extends LitElementWw {
     /** Places the words of the list on a new grid again. Does nothing without words. */
     generatePuzzle() {
         const words = this.#data.get().wordsClues;
-        if (words.length) this.setWordsCluesChildren(this.gridW.generateCrossword(words.map(({ word, clueText }) => ({ word, clueText }))), true);
+        if (words.length) this.#placeWords(words.map(({ word, clueText }) => ({ word, clueText })));
     }
 
     /** Empties the letters the reader entered, or the words the reader found. */
     clearAnswers() { this.gridW.clearAnswers(); }
 
-    protected generateCwHandler() {
-        this.setWordsCluesChildren(this.gridW.generateCrossword(this.clueInpW._wordsClues), true);
-        this.clueW.requestUpdate()
+    #placeWords(words: WordClue[]) {
+        const placed = words.length ? generateCrossword(words, this.gridW.locale).wordsAndClues : [];
+        this.setWordsCluesChildren(placed, true);
     }
 
     /**
@@ -264,10 +256,8 @@ export class WebwriterWordPuzzle extends LitElementWw {
         if (type) this.type = type;
         if (placed && !needsLayout(wordsClues, this.gridW.locale)) {
             this.setWordsCluesChildren(wordsClues, true);
-            this.gridW.newCrosswordGridDOM(document);
         }
-        else this.setWordsCluesChildren(this.gridW.generateCrossword(this.#unplaced(wordsClues)), true);
-        this.clueW.requestUpdate();
+        else this.#placeWords(this.#unplaced(wordsClues));
     }
 
     /** The words and clues of the entries that a layout can place, without their places. */
@@ -310,6 +300,7 @@ export class WebwriterWordPuzzle extends LitElementWw {
 
     /** Parses a file when the import runs and returns the function that applies it. */
     async #prepare(file: File, parse: (text: string) => ParsedPuzzle) {
+        await checkFileSize(this, file);
         let parsed: ParsedPuzzle;
         try {
             parsed = parse(await file.text());
@@ -327,11 +318,11 @@ export class WebwriterWordPuzzle extends LitElementWw {
     }
 
     /** Reads a `.csv` file (word and clue columns) and generates the puzzle from it. */
-    importCsv(file: File) { return this.#prepare(file, parseWordCsv); }
+    importCsv([file]: File[]) { return this.#prepare(file, parseWordCsv); }
     /** Reads a `.txt` file (one word per line, a tab starts the clue) and generates the puzzle from it. */
-    importText(file: File) { return this.#prepare(file, parseWordText); }
+    importText([file]: File[]) { return this.#prepare(file, parseWordText); }
     /** Reads a `.json` file in the shape of the data block, optionally with `type`; placed words keep their layout unless its letters clash. */
-    importJson(file: File) { return this.#prepare(file, parsePuzzleJson); }
+    importJson([file]: File[]) { return this.#prepare(file, parsePuzzleJson); }
 
     /** The words that are placed or not, the way the data block keeps them. */
     #words(): WordClue[] { return this.#data.get().wordsClues.filter(entry => entry.word); }

@@ -9,6 +9,8 @@
     /* eslint-disable @typescript-eslint/no-explicit-any */
 
     export const templates = {
+'no-puzzle-clue': `આ શબ્દ માટે કોઈ સંકેત આપ્યો નથી`,
+'no-puzzle-words': `કોઈ શબ્દો નથી`,
       's00735d668cff3a0f': `કોયડાનો પ્રકાર`,
 's008c5a6f1b7a2726': `ફાઇલ શબ્દ પઝલનું વર્ણન કરતી નથી.`,
 's032c13736048bf35': `ઊભા`,

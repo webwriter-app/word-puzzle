@@ -9,6 +9,8 @@
     /* eslint-disable @typescript-eslint/no-explicit-any */
 
     export const templates = {
+'no-puzzle-clue': `برای این واژه راهنمایی داده نشده است`,
+'no-puzzle-words': `واژه‌ای وجود ندارد`,
       's00735d668cff3a0f': `نوع معما`,
 's008c5a6f1b7a2726': `فایل یک جدول واژه را توصیف نمی‌کند.`,
 's032c13736048bf35': `عمودی`,

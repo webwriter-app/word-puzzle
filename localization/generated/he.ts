@@ -9,6 +9,8 @@
     /* eslint-disable @typescript-eslint/no-explicit-any */
 
     export const templates = {
+'no-puzzle-clue': `אין רמז למילה זו`,
+'no-puzzle-words': `אין מילים`,
       's00735d668cff3a0f': `סוג החידה`,
 's008c5a6f1b7a2726': `הקובץ אינו מתאר תשבץ מילים.`,
 's032c13736048bf35': `מאונך`,

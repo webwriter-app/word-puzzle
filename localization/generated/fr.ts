@@ -9,15 +9,17 @@
     /* eslint-disable @typescript-eslint/no-explicit-any */
 
     export const templates = {
+'no-puzzle-clue': `Aucun indice pour ce mot`,
+'no-puzzle-words': `Aucun mot`,
       's00735d668cff3a0f': `Type de puzzle`,
 's008c5a6f1b7a2726': `Le fichier ne décrit pas une grille de mots.`,
-'s032c13736048bf35': `En bas`,
+'s032c13736048bf35': `Verticalement`,
 's0f350bc4e538e3ea': `Mots`,
 's11d431ec3d1ca364': `Modifier les mots`,
 's24a1e8050d72f287': `Mots croisés`,
 's255c598befd01e5a': `Générer un puzzle`,
 's289958fb66c0ec21': `Indices`,
-'s29df917c1b19b804': `De l'autre côté`,
+'s29df917c1b19b804': `Horizontalement`,
 's2ef6214897d50bc5': str`${0}, ligne ${1}, colonne ${2}`,
 's32c49edb048874a7': `Déplacez-vous entre les lettres avec les flèches. Entrée ou Espace marque la première lettre d’un mot, puis sa dernière après le déplacement. Échap annule.`,
 's4b77b5180fde5e24': `Vérifier les réponses`,

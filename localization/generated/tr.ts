@@ -9,15 +9,17 @@
     /* eslint-disable @typescript-eslint/no-explicit-any */
 
     export const templates = {
+'no-puzzle-clue': `Bu sözcük için ipucu verilmedi`,
+'no-puzzle-words': `Sözcük yok`,
       's00735d668cff3a0f': `Bulmaca Türü`,
 's008c5a6f1b7a2726': `Dosya bir sözcük bulmacası tanımlamıyor.`,
-'s032c13736048bf35': `Aşağı`,
+'s032c13736048bf35': `Yukarıdan aşağıya`,
 's0f350bc4e538e3ea': `Kelimeler`,
 's11d431ec3d1ca364': `Kelimeleri düzenle`,
 's24a1e8050d72f287': `Çapraz Bulmaca`,
 's255c598befd01e5a': `Bulmaca oluştur`,
 's289958fb66c0ec21': `İpuçları`,
-'s29df917c1b19b804': `Karşısında`,
+'s29df917c1b19b804': `Soldan sağa`,
 's2ef6214897d50bc5': str`${0}, satır ${1}, sütun ${2}`,
 's32c49edb048874a7': `Harfler arasında ok tuşlarıyla hareket edin. Enter veya Boşluk, bir sözcüğün ilk harfini ve hareket ettikten sonra son harfini işaretler. Escape iptal eder.`,
 's4b77b5180fde5e24': `Cevapları kontrol edin`,

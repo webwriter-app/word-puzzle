@@ -84,6 +84,14 @@
 <trans-unit id="sf0b51a82d3e78f19">
   <source>The layout of the puzzle in the file is not valid.</source><target>Tsarin wasan da ke cikin fayil ɗin ba daidai ba ne.</target>
 </trans-unit>
-</body>
+<trans-unit id="no-puzzle-words">
+        <source>No words</source>
+        <target>Babu kalmomi</target>
+      </trans-unit>
+    <trans-unit id="no-puzzle-clue">
+        <source>No clue provided for this word</source>
+        <target>Ba a ba da wata alama ga wannan kalmar ba</target>
+      </trans-unit>
+    </body>
 </file>
 </xliff>

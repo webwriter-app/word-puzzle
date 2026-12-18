@@ -9,6 +9,8 @@
     /* eslint-disable @typescript-eslint/no-explicit-any */
 
     export const templates = {
+'no-puzzle-clue': `Энэ үгэнд тайлбар өгөөгүй байна`,
+'no-puzzle-words': `Үг алга`,
       's00735d668cff3a0f': `Тааврын төрөл`,
 's008c5a6f1b7a2726': `Файл үгийн таавар тайлбарлаагүй байна.`,
 's032c13736048bf35': `Босоо`,

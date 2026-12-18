@@ -84,6 +84,14 @@
 <trans-unit id="sf0b51a82d3e78f19">
   <source>The layout of the puzzle in the file is not valid.</source><target>ប្លង់ល្បែងក្នុងឯកសារមិនត្រឹមត្រូវទេ។</target>
 </trans-unit>
-</body>
+<trans-unit id="no-puzzle-words">
+        <source>No words</source>
+        <target>គ្មានពាក្យ</target>
+      </trans-unit>
+    <trans-unit id="no-puzzle-clue">
+        <source>No clue provided for this word</source>
+        <target>គ្មានតម្រុយសម្រាប់ពាក្យនេះទេ</target>
+      </trans-unit>
+    </body>
 </file>
 </xliff>

@@ -9,6 +9,8 @@
     /* eslint-disable @typescript-eslint/no-explicit-any */
 
     export const templates = {
+'no-puzzle-clue': `ဤစကားလုံးအတွက် သဲလွန်စ မပေးထားပါ`,
+'no-puzzle-words': `စကားလုံးမရှိပါ`,
       's00735d668cff3a0f': `ပဟေဠိ အမျိုးအစား`,
 's008c5a6f1b7a2726': `ဖိုင်သည် စကားလုံးပဟေဠိကို မဖော်ပြပါ။`,
 's032c13736048bf35': `ဒေါင်လိုက်`,

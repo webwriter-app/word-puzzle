@@ -9,15 +9,17 @@
     /* eslint-disable @typescript-eslint/no-explicit-any */
 
     export const templates = {
+'no-puzzle-clue': `Não há nenhuma pista para esta palavra`,
+'no-puzzle-words': `Não há palavras`,
       's00735d668cff3a0f': `Tipo de puzzle`,
 's008c5a6f1b7a2726': `O arquivo não descreve um caça-palavras.`,
-'s032c13736048bf35': `Para baixo`,
+'s032c13736048bf35': `Verticais`,
 's0f350bc4e538e3ea': `Palavras`,
 's11d431ec3d1ca364': `Editar palavras`,
 's24a1e8050d72f287': `Palavras cruzadas`,
 's255c598befd01e5a': `Gerar puzzle`,
 's289958fb66c0ec21': `Pistas`,
-'s29df917c1b19b804': `Do outro lado`,
+'s29df917c1b19b804': `Horizontais`,
 's2ef6214897d50bc5': str`${0}, linha ${1}, coluna ${2}`,
 's32c49edb048874a7': `Use as setas para mover entre as letras. Enter ou Espaço marca a primeira letra de uma palavra e, depois de mover, a última. Escape cancela.`,
 's4b77b5180fde5e24': `Verificar respostas`,

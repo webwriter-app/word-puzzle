@@ -9,15 +9,17 @@
     /* eslint-disable @typescript-eslint/no-explicit-any */
 
     export const templates = {
+'no-puzzle-clue': `Tidak ada petunjuk untuk kata ini`,
+'no-puzzle-words': `Tidak ada kata`,
       's00735d668cff3a0f': `Jenis Teka-teki`,
 's008c5a6f1b7a2726': `File tidak menjelaskan teka-teki kata.`,
-'s032c13736048bf35': `Turun.`,
+'s032c13736048bf35': `Menurun`,
 's0f350bc4e538e3ea': `Kata-kata`,
 's11d431ec3d1ca364': `Mengedit kata-kata`,
 's24a1e8050d72f287': `Teka-teki silang`,
 's255c598befd01e5a': `Hasilkan teka-teki`,
 's289958fb66c0ec21': `Petunjuk`,
-'s29df917c1b19b804': `Di seberang`,
+'s29df917c1b19b804': `Mendatar`,
 's2ef6214897d50bc5': str`${0}, baris ${1}, kolom ${2}`,
 's32c49edb048874a7': `Gunakan tombol panah untuk berpindah antarhuruf. Enter atau Spasi menandai huruf pertama suatu kata dan, setelah berpindah, huruf terakhirnya. Escape membatalkan.`,
 's4b77b5180fde5e24': `Periksa jawaban`,

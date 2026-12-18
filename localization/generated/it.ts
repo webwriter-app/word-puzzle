@@ -9,15 +9,17 @@
     /* eslint-disable @typescript-eslint/no-explicit-any */
 
     export const templates = {
+'no-puzzle-clue': `Nessun indizio per questa parola`,
+'no-puzzle-words': `Nessuna parola`,
       's00735d668cff3a0f': `Tipo di puzzle`,
 's008c5a6f1b7a2726': `Il file non descrive un crucipuzzle.`,
-'s032c13736048bf35': `In basso`,
+'s032c13736048bf35': `Verticali`,
 's0f350bc4e538e3ea': `Parole`,
 's11d431ec3d1ca364': `Modifica delle parole`,
 's24a1e8050d72f287': `Cruciverba`,
 's255c598befd01e5a': `Generare un puzzle`,
 's289958fb66c0ec21': `Indizi`,
-'s29df917c1b19b804': `Attraverso`,
+'s29df917c1b19b804': `Orizzontali`,
 's2ef6214897d50bc5': str`${0}, riga ${1}, colonna ${2}`,
 's32c49edb048874a7': `Usa i tasti freccia per spostarti tra le lettere. Invio o Spazio segna la prima lettera di una parola e, dopo lo spostamento, l’ultima. Esc annulla.`,
 's4b77b5180fde5e24': `Controllare le risposte`,

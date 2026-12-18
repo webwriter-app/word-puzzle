@@ -9,15 +9,17 @@
     /* eslint-disable @typescript-eslint/no-explicit-any */
 
     export const templates = {
+'no-puzzle-clue': `Tälle sanalle ei ole annettu vihjettä`,
+'no-puzzle-words': `Ei sanoja`,
       's00735d668cff3a0f': `Palapelityyppi`,
 's008c5a6f1b7a2726': `Tiedosto ei kuvaa sanatehtävää.`,
-'s032c13736048bf35': `Down`,
+'s032c13736048bf35': `Pystyyn`,
 's0f350bc4e538e3ea': `Sanat`,
 's11d431ec3d1ca364': `Muokkaa sanoja`,
 's24a1e8050d72f287': `Ristisana`,
 's255c598befd01e5a': `Luo palapeli`,
 's289958fb66c0ec21': `Vihjeitä`,
-'s29df917c1b19b804': `Across`,
+'s29df917c1b19b804': `Vaakaan`,
 's2ef6214897d50bc5': str`${0}, rivi ${1}, sarake ${2}`,
 's32c49edb048874a7': `Siirry kirjainten välillä nuolinäppäimillä. Enter tai välilyönti merkitsee sanan ensimmäisen kirjaimen ja siirtymisen jälkeen viimeisen kirjaimen. Escape peruuttaa.`,
 's4b77b5180fde5e24': `Tarkista vastaukset`,

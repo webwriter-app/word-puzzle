@@ -9,15 +9,17 @@
     /* eslint-disable @typescript-eslint/no-explicit-any */
 
     export const templates = {
+'no-puzzle-clue': `Kein Hinweis für dieses Wort`,
+'no-puzzle-words': `Keine Wörter`,
       's00735d668cff3a0f': `Puzzle-Typ`,
 's008c5a6f1b7a2726': `Die Datei beschreibt kein Worträtsel.`,
-'s032c13736048bf35': `Daunen`,
+'s032c13736048bf35': `Senkrecht`,
 's0f350bc4e538e3ea': `Wörter`,
 's11d431ec3d1ca364': `Wörter bearbeiten`,
 's24a1e8050d72f287': `Kreuzworträtsel`,
 's255c598befd01e5a': `Rätsel generieren`,
 's289958fb66c0ec21': `Hinweise`,
-'s29df917c1b19b804': `Über`,
+'s29df917c1b19b804': `Waagerecht`,
 's2ef6214897d50bc5': str`${0}, Zeile ${1}, Spalte ${2}`,
 's32c49edb048874a7': `Bewege dich mit den Pfeiltasten zwischen den Buchstaben. Enter oder Leertaste markiert den ersten Buchstaben eines Wortes und nach dem Verschieben den letzten. Escape bricht ab.`,
 's4b77b5180fde5e24': `Antworten überprüfen`,

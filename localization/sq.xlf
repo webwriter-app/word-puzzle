@@ -84,6 +84,14 @@
 <trans-unit id="sf0b51a82d3e78f19">
   <source>The layout of the puzzle in the file is not valid.</source><target>Paraqitja e lojës në skedar nuk është e vlefshme.</target>
 </trans-unit>
-</body>
+<trans-unit id="no-puzzle-words">
+        <source>No words</source>
+        <target>Nuk ka fjalë</target>
+      </trans-unit>
+    <trans-unit id="no-puzzle-clue">
+        <source>No clue provided for this word</source>
+        <target>Nuk ka të dhëna për këtë fjalë</target>
+      </trans-unit>
+    </body>
 </file>
 </xliff>

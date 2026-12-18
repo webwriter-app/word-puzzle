@@ -9,9 +9,11 @@
     /* eslint-disable @typescript-eslint/no-explicit-any */
 
     export const templates = {
+'no-puzzle-clue': `इस शब्द के लिए कोई संकेत नहीं दिया गया है`,
+'no-puzzle-words': `कोई शब्द नहीं`,
       's00735d668cff3a0f': `पहेली का प्रकार`,
 's008c5a6f1b7a2726': `फ़ाइल शब्द पहेली का वर्णन नहीं करती।`,
-'s032c13736048bf35': `नीचे`,
+'s032c13736048bf35': `ऊपर से नीचे`,
 's0f350bc4e538e3ea': `शब्द`,
 's11d431ec3d1ca364': `शब्द संपादित करें`,
 's24a1e8050d72f287': `वर्गपहेली`,

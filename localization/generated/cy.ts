@@ -9,6 +9,8 @@
     /* eslint-disable @typescript-eslint/no-explicit-any */
 
     export const templates = {
+'no-puzzle-clue': `Nid oes cliw ar gyfer y gair hwn`,
+'no-puzzle-words': `Dim geiriau`,
       's00735d668cff3a0f': `Math o bos`,
 's008c5a6f1b7a2726': `Nid yw’r ffeil yn disgrifio pos geiriau.`,
 's032c13736048bf35': `I lawr`,

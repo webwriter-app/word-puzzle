@@ -298,17 +298,7 @@
       "sw": "Mafumbo ya maneno",
       "ha": "Wasannin kacici-kacicin kalmomi",
       "af": "Woordraaisel"
-    },
-    "importFormats": [
-      ".csv",
-      ".txt",
-      ".json"
-    ],
-    "exportFormats": [
-      "text/csv",
-      "text/plain",
-      "application/json"
-    ]
+    }
   },
   "./snippets/Crossword-Animals": {
     "label": {

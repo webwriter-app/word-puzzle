@@ -9,15 +9,17 @@
     /* eslint-disable @typescript-eslint/no-explicit-any */
 
     export const templates = {
+'no-puzzle-clue': `Der er ingen ledetråd til dette ord`,
+'no-puzzle-words': `Ingen ord`,
       's00735d668cff3a0f': `Puslespilstype`,
 's008c5a6f1b7a2726': `Filen beskriver ikke en ordgåde.`,
-'s032c13736048bf35': `Ned`,
+'s032c13736048bf35': `Lodret`,
 's0f350bc4e538e3ea': `Ord`,
 's11d431ec3d1ca364': `Rediger ord`,
 's24a1e8050d72f287': `Krydsord`,
 's255c598befd01e5a': `Generer puslespil`,
 's289958fb66c0ec21': `Ledetråde`,
-'s29df917c1b19b804': `På tværs`,
+'s29df917c1b19b804': `Vandret`,
 's2ef6214897d50bc5': str`${0}, række ${1}, kolonne ${2}`,
 's32c49edb048874a7': `Brug piletasterne til at flytte mellem bogstaver. Enter eller mellemrum markerer et ords første bogstav og efter flytning det sidste. Escape annullerer.`,
 's4b77b5180fde5e24': `Tjek svarene`,

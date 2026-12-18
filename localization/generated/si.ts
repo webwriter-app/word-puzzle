@@ -9,6 +9,8 @@
     /* eslint-disable @typescript-eslint/no-explicit-any */
 
     export const templates = {
+'no-puzzle-clue': `මෙම වචනය සඳහා ඉඟියක් දී නැත`,
+'no-puzzle-words': `වචන නැත`,
       's00735d668cff3a0f': `ප්‍රහේලිකා වර්ගය`,
 's008c5a6f1b7a2726': `ගොනුව වචන ප්‍රහේලිකාවක් විස්තර නොකරයි.`,
 's032c13736048bf35': `පහළට`,

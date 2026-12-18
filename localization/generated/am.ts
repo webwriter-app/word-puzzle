@@ -9,9 +9,11 @@
     /* eslint-disable @typescript-eslint/no-explicit-any */
 
     export const templates = {
+'no-puzzle-clue': `ለዚህ ቃል ፍንጭ አልተሰጠም`,
+'no-puzzle-words': `ምንም ቃላት የሉም`,
       's00735d668cff3a0f': `የእንቆቅልሽ ዓይነት`,
 's008c5a6f1b7a2726': `ፋይሉ የቃላት እንቆቅልሽ አይገልጽም።`,
-'s032c13736048bf35': `ወደ ታች`,
+'s032c13736048bf35': `ቁልቁል`,
 's0f350bc4e538e3ea': `ቃላት`,
 's11d431ec3d1ca364': `ቃላትን አርም`,
 's24a1e8050d72f287': `መስቀልኛ ቃል`,

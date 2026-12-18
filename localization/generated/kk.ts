@@ -9,6 +9,8 @@
     /* eslint-disable @typescript-eslint/no-explicit-any */
 
     export const templates = {
+'no-puzzle-clue': `Бұл сөзге көмекші белгі берілмеген`,
+'no-puzzle-words': `Сөздер жоқ`,
       's00735d668cff3a0f': `Жұмбақ түрі`,
 's008c5a6f1b7a2726': `Файл сөзжұмбақты сипаттамайды.`,
 's032c13736048bf35': `Тігінен`,

@@ -9,6 +9,8 @@
     /* eslint-disable @typescript-eslint/no-explicit-any */
 
     export const templates = {
+'no-puzzle-clue': `Nuk ka të dhëna për këtë fjalë`,
+'no-puzzle-words': `Nuk ka fjalë`,
       's00735d668cff3a0f': `Lloji i lojës`,
 's008c5a6f1b7a2726': `Skedari nuk përshkruan një lojë me fjalë.`,
 's032c13736048bf35': `Vertikalisht`,

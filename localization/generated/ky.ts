@@ -9,6 +9,8 @@
     /* eslint-disable @typescript-eslint/no-explicit-any */
 
     export const templates = {
+'no-puzzle-clue': `Бул сөзгө ишарат берилген жок`,
+'no-puzzle-words': `Сөздөр жок`,
       's00735d668cff3a0f': `Табышмактын түрү`,
 's008c5a6f1b7a2726': `Файл сөз табышмакты сүрөттөбөйт.`,
 's032c13736048bf35': `Тигинен`,

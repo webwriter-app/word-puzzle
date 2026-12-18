@@ -9,9 +9,11 @@
     /* eslint-disable @typescript-eslint/no-explicit-any */
 
     export const templates = {
+'no-puzzle-clue': `Níl leid ann don fhocal seo`,
+'no-puzzle-words': `Níl aon fhocail ann`,
       's00735d668cff3a0f': `Cineál puzail`,
 's008c5a6f1b7a2726': `Ní dhéanann an comhad cur síos ar bhfreagra focal.`,
-'s032c13736048bf35': `Síos`,
+'s032c13736048bf35': `Anuas`,
 's0f350bc4e538e3ea': `Focail`,
 's11d431ec3d1ca364': `Cuir focail in eagar`,
 's24a1e8050d72f287': `Crosfhocal`,

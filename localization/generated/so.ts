@@ -9,9 +9,11 @@
     /* eslint-disable @typescript-eslint/no-explicit-any */
 
     export const templates = {
+'no-puzzle-clue': `Tilmaan looma bixin eraygan`,
+'no-puzzle-words': `Erayo ma jiraan`,
       's00735d668cff3a0f': `Nooca halxiraalaha`,
 's008c5a6f1b7a2726': `Faylku ma sharxayo xujo erayeed.`,
-'s032c13736048bf35': `Hoos`,
+'s032c13736048bf35': `Joog`,
 's0f350bc4e538e3ea': `Erayo`,
 's11d431ec3d1ca364': `Wax ka beddel erayada`,
 's24a1e8050d72f287': `Erayo isdhaafsan`,

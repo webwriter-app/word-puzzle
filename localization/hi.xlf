@@ -22,7 +22,7 @@
 <target>आड़े</target></trans-unit>
 <trans-unit id="s032c13736048bf35">
   <source>Down</source>
-<target>नीचे</target></trans-unit>
+<target>ऊपर से नीचे</target></trans-unit>
 <trans-unit id="s00735d668cff3a0f">
   <source>Puzzle Type</source>
 <target>पहेली का प्रकार</target></trans-unit>
@@ -84,6 +84,14 @@
 <trans-unit id="sf0b51a82d3e78f19">
   <source>The layout of the puzzle in the file is not valid.</source><target>फ़ाइल में पहेली का लेआउट अमान्य है।</target>
 </trans-unit>
-</body>
+<trans-unit id="no-puzzle-words">
+        <source>No words</source>
+        <target>कोई शब्द नहीं</target>
+      </trans-unit>
+    <trans-unit id="no-puzzle-clue">
+        <source>No clue provided for this word</source>
+        <target>इस शब्द के लिए कोई संकेत नहीं दिया गया है</target>
+      </trans-unit>
+    </body>
 </file>
 </xliff>

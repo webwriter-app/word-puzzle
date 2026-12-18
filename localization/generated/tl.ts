@@ -9,6 +9,8 @@
     /* eslint-disable @typescript-eslint/no-explicit-any */
 
     export const templates = {
+'no-puzzle-clue': `Walang ibinigay na pahiwatig para sa salitang ito`,
+'no-puzzle-words': `Walang salita`,
       's00735d668cff3a0f': `Uri ng palaisipan`,
 's008c5a6f1b7a2726': `Hindi naglalarawan ang file ng word puzzle.`,
 's032c13736048bf35': `Pababa`,

@@ -9,6 +9,8 @@
     /* eslint-disable @typescript-eslint/no-explicit-any */
 
     export const templates = {
+'no-puzzle-clue': `Za ovu riječ nema opisa`,
+'no-puzzle-words': `Nema riječi`,
       's00735d668cff3a0f': `Vrsta slagalice`,
 's008c5a6f1b7a2726': `Datoteka ne opisuje igru reči.`,
 's032c13736048bf35': `Uspravno`,

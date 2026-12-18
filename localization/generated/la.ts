@@ -9,6 +9,8 @@
     /* eslint-disable @typescript-eslint/no-explicit-any */
 
     export const templates = {
+'no-puzzle-clue': `Nullum indicium huic verbo datum est`,
+'no-puzzle-words': `Nulla verba`,
       's00735d668cff3a0f': `Genus aenigmatis`,
 's008c5a6f1b7a2726': `Tabula aenigma verborum non describit.`,
 's032c13736048bf35': `Deorsum`,

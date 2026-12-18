@@ -9,6 +9,8 @@
     /* eslint-disable @typescript-eslint/no-explicit-any */
 
     export const templates = {
+'no-puzzle-clue': `اس لفظ کے لیے کوئی اشارہ نہیں دیا گیا`,
+'no-puzzle-words': `کوئی الفاظ نہیں`,
       's00735d668cff3a0f': `پہیلی کی قسم`,
 's008c5a6f1b7a2726': `فائل لفظی پہیلی کی وضاحت نہیں کرتی۔`,
 's032c13736048bf35': `عمودی`,

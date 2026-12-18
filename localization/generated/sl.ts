@@ -9,15 +9,17 @@
     /* eslint-disable @typescript-eslint/no-explicit-any */
 
     export const templates = {
+'no-puzzle-clue': `Za to besedo ni namiga`,
+'no-puzzle-words': `Ni besed`,
       's00735d668cff3a0f': `Vrsta sestavljanke`,
 's008c5a6f1b7a2726': `Datoteka ne opisuje besedne uganke.`,
-'s032c13736048bf35': `Navzdol`,
+'s032c13736048bf35': `Navpično`,
 's0f350bc4e538e3ea': `Besede`,
 's11d431ec3d1ca364': `Urejanje besed`,
 's24a1e8050d72f287': `Križanka`,
 's255c598befd01e5a': `Ustvari sestavljanko`,
 's289958fb66c0ec21': `Namigi`,
-'s29df917c1b19b804': `Na spletni strani`,
+'s29df917c1b19b804': `Vodoravno`,
 's2ef6214897d50bc5': str`${0}, vrstica ${1}, stolpec ${2}`,
 's32c49edb048874a7': `Med črkami se premikajte s puščičnimi tipkami. Enter ali preslednica označi prvo črko besede in po premiku še zadnjo. Escape prekliče.`,
 's4b77b5180fde5e24': `Preverite odgovore`,

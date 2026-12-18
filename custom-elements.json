@@ -54,21 +54,12 @@
             },
             {
               "kind": "field",
-              "name": "convertFrom",
+              "name": "conversions",
               "type": {
                 "text": "object"
               },
               "static": true,
-              "default": "{ dl: \"loadDl\", ul: \"loadList\", ol: \"loadList\", \".csv\": \"importCsv\", \".txt\": \"importText\", \".json\": \"importJson\", }"
-            },
-            {
-              "kind": "field",
-              "name": "convertTo",
-              "type": {
-                "text": "object"
-              },
-              "static": true,
-              "default": "{ dl: \"toDl\", \"text/csv\": \"exportCsv\", \"text/plain\": \"exportText\", \"application/json\": \"exportJson\", }"
+              "default": "{ dl: { from: \"loadDl\", to: \"toDl\" }, ul: { from: \"loadList\" }, ol: { from: \"loadList\" }, }"
             },
             {
               "kind": "field",
@@ -82,29 +73,7 @@
             {
               "kind": "field",
               "name": "options",
-              "type": {
-                "text": "object"
-              },
-              "static": true,
-              "default": "{ type: { type: \"select\" as const, group: \"puzzle\", label: (widget: {msg: MsgFn}) => widget.msg(\"Puzzle Type\"), options: [ { value: \"crossword\", label: (widget: {msg: MsgFn}) => widget.msg(\"Crossword\") }, { value: \"find-the-words\", label: (widget: {msg: MsgFn}) => widget.msg(\"Find the words\") }, ], }, }"
-            },
-            {
-              "kind": "field",
-              "name": "optionGroups",
-              "type": {
-                "text": "object"
-              },
-              "static": true,
-              "default": "{ puzzle: { label: (widget: {msg: MsgFn}) => widget.msg(\"Puzzle\"), collapsible: true, advanced: false }, }"
-            },
-            {
-              "kind": "field",
-              "name": "actions",
-              "type": {
-                "text": "object"
-              },
-              "static": true,
-              "default": "{ editWords: { label: (widget: {msg: MsgFn}) => widget.msg(\"Edit words\"), group: \"puzzle\", icon: \"Edit\", intent: \"default\" as const }, checkAnswers: { label: (widget: {msg: MsgFn}) => widget.msg(\"Check answers\"), group: \"puzzle\", icon: \"Check\", intent: \"default\" as const }, generatePuzzle: { label: (widget: {msg: MsgFn}) => widget.msg(\"Generate puzzle\"), group: \"puzzle\", confirm: (widget: {msg: MsgFn}) => widget.msg(\"Place the words on a new grid? The current layout is replaced.\"), intent: \"danger\" as const }, clearAnswers: { label: (widget: {msg: MsgFn}) => widget.msg(\"Clear answers\"), group: \"puzzle\", confirm: (widget: {msg: MsgFn}) => widget.msg(\"Clear all letters and found words?\"), intent: \"danger\" as const }, }"
+              "readonly": true
             },
             {
               "kind": "field",
@@ -162,11 +131,6 @@
             },
             {
               "kind": "method",
-              "name": "generateCwHandler",
-              "privacy": "protected"
-            },
-            {
-              "kind": "method",
               "name": "applyPuzzle",
               "privacy": "protected",
               "parameters": [
@@ -198,9 +162,9 @@
               "name": "importCsv",
               "parameters": [
                 {
-                  "name": "file",
+                  "name": "[file]",
                   "type": {
-                    "text": "File"
+                    "text": "File[]"
                   }
                 }
               ],
@@ -211,9 +175,9 @@
               "name": "importText",
               "parameters": [
                 {
-                  "name": "file",
+                  "name": "[file]",
                   "type": {
-                    "text": "File"
+                    "text": "File[]"
                   }
                 }
               ],
@@ -224,9 +188,9 @@
               "name": "importJson",
               "parameters": [
                 {
-                  "name": "file",
+                  "name": "[file]",
                   "type": {
-                    "text": "File"
+                    "text": "File[]"
                   }
                 }
               ],

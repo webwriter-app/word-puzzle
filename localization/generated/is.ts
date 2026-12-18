@@ -9,6 +9,8 @@
     /* eslint-disable @typescript-eslint/no-explicit-any */
 
     export const templates = {
+'no-puzzle-clue': `Engin vísbending er gefin fyrir þetta orð`,
+'no-puzzle-words': `Engin orð`,
       's00735d668cff3a0f': `Gerð þrautar`,
 's008c5a6f1b7a2726': `Skráin lýsir ekki orðagátu.`,
 's032c13736048bf35': `Lóðrétt`,

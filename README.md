@@ -1,6 +1,6 @@
 <!-- webwriter:metadata:start -->
-# Word Puzzle (`@webwriter/word-puzzle@2.3.0`)
-[License: MIT](LICENSE) · Version 2.3.0 · `npm install @webwriter/word-puzzle`
+# Word Puzzle (`@webwriter/word-puzzle@2.4.0`)
+[License: MIT](LICENSE) · Version 2.4.0 · `npm install @webwriter/word-puzzle`
 
 Create crossword and word-search puzzles, then solve them.
 <!-- webwriter:metadata:end -->
@@ -177,9 +177,9 @@ not see these controls.
 - `checkAnswers()`: Crossword: marks right letters green for five seconds and wrong letters red until they change. Find-the-words: marks the cells of every word, so it reveals the answers.
 - `generatePuzzle()`: Places the words of the list on a new grid again. Does nothing without words.
 - `clearAnswers()`: Empties the letters the reader entered, or the words the reader found.
-- `importCsv(file)`: Reads a `.csv` file (word and clue columns) and generates the puzzle from it.
-- `importText(file)`: Reads a `.txt` file (one word per line, a tab starts the clue) and generates the puzzle from it.
-- `importJson(file)`: Reads a `.json` file in the shape of the data block, optionally with `type`; placed words keep their layout unless its letters clash.
+- `importCsv([file])`: Reads a `.csv` file (word and clue columns) and generates the puzzle from it.
+- `importText([file])`: Reads a `.txt` file (one word per line, a tab starts the clue) and generates the puzzle from it.
+- `importJson([file])`: Reads a `.json` file in the shape of the data block, optionally with `type`; placed words keep their layout unless its letters clash.
 - `exportCsv()`: The words as `word-puzzle.csv` with a `word,clue` header row.
 - `exportText()`: The words as `word-puzzle.txt`, one per line, a tab before the clue.
 - `exportJson()`: The puzzle as `word-puzzle.json`: `{"type":…,"wordsClues":[…]}` with the layout.
@@ -187,7 +187,7 @@ not see these controls.
 - `loadList(fragment)`: A list of words (one per `li`).
 - `toDl()`: The words as a `dl`: each word in a `dt`, its clue in a `dd`. Null without words.
 
-**Editing config:** `label: Word Puzzle` · `importFormats: .csv, .txt, .json` · `exportFormats: text/csv, text/plain, application/json` · `defining: true` · `isolating: true`
+**Editing config:** `label: Word Puzzle` · `defining: true` · `isolating: true`
 
 ## Examples
 Markup from the package's snippets: the most complete example of each widget variant, and one from each snippet. `…` marks a data URL shortened to its media type. Copy the structure and attribute encoding, then replace the content.
@@ -217,4 +217,4 @@ Examples and templates that WebWriter inserts as they are: Animal Crossword (`@w
 <!-- webwriter:reference:end -->
 
 ---
-*Generated with @webwriter/build@1.16.0*
+*Generated with @webwriter/build@2.0.0*

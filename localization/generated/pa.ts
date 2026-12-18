@@ -9,9 +9,11 @@
     /* eslint-disable @typescript-eslint/no-explicit-any */
 
     export const templates = {
+'no-puzzle-clue': `ਇਸ ਸ਼ਬਦ ਲਈ ਕੋਈ ਸੰਕੇਤ ਨਹੀਂ ਦਿੱਤਾ ਗਿਆ`,
+'no-puzzle-words': `ਕੋਈ ਸ਼ਬਦ ਨਹੀਂ`,
       's00735d668cff3a0f': `ਬੁਝਾਰਤ ਦੀ ਕਿਸਮ`,
 's008c5a6f1b7a2726': `ਫਾਈਲ ਸ਼ਬਦ-ਪਹੇਲੀ ਦਾ ਵੇਰਵਾ ਨਹੀਂ ਦਿੰਦੀ।`,
-'s032c13736048bf35': `ਹੇਠਾਂ`,
+'s032c13736048bf35': `ਉੱਪਰੋਂ ਹੇਠਾਂ`,
 's0f350bc4e538e3ea': `ਸ਼ਬਦ`,
 's11d431ec3d1ca364': `ਸ਼ਬਦ ਸੋਧੋ`,
 's24a1e8050d72f287': `ਸ਼ਬਦ-ਜਾਲ`,

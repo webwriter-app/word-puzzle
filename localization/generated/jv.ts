@@ -9,6 +9,8 @@
     /* eslint-disable @typescript-eslint/no-explicit-any */
 
     export const templates = {
+'no-puzzle-clue': `Ora ana pituduh kanggo tembung iki`,
+'no-puzzle-words': `Ora ana tembung`,
       's00735d668cff3a0f': `Jinis teka-teki`,
 's008c5a6f1b7a2726': `File iki ora njlentrehake teka-teki tembung.`,
 's032c13736048bf35': `Mudhun`,

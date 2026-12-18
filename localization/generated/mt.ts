@@ -9,6 +9,8 @@
     /* eslint-disable @typescript-eslint/no-explicit-any */
 
     export const templates = {
+'no-puzzle-clue': `Ma ngħatat l-ebda ħjiel għal din il-kelma`,
+'no-puzzle-words': `M'hemmx kliem`,
       's00735d668cff3a0f': `Tip ta’ taħbila`,
 's008c5a6f1b7a2726': `Il-fajl ma jiddeskrivix logħba tal-kliem.`,
 's032c13736048bf35': `Vertikali`,
